@@ -6,7 +6,7 @@ Assume global choice. Let WVP be weak Vopěnka’s principle. Let CPC be the ass
 
 ## §1. Inverse towers
 
-**Theorem 1.1 (p. 2).** For a ring $`R`$, let $`T(R)`$ mean that every continuous inverse tower over $`\mathrm{Ord}`$ in $`\mathrm{Mod}\text{-}R`$ has a successor bonding map with a section. Lean gives both equivalences between WVP, $`\forall R\,T(R)`$, and $`T(\mathbb Z)`$ in every GBC model. Continuity is at nonzero limits. The bonding maps are arbitrary module homomorphisms. [Tower](WvpCpc/GBC/ClassSystem.lean#L8) · [Section and equivalences](WvpCpc/GBC/TowerTheorem.lean#L27)
+**Theorem 1.1 (p. 2).** For a ring $`R`$, let $`T(R)`$ mean that every continuous inverse tower over $`\mathrm{Ord}`$ in $`\mathrm{Mod}\text{-}R`$ has a successor bonding map with a section. Lean gives both equivalences between WVP, $`\forall R\,T(R)`$, and $`T(\mathbb{Z})`$ in every GBC model. Continuity is at nonzero limits. The bonding maps are arbitrary module homomorphisms. [Tower](WvpCpc/GBC/ClassSystem.lean#L8) · [Section and equivalences](WvpCpc/GBC/TowerTheorem.lean#L27)
 
 **Corollary 1.2 (p. 4).** In every GBC model, WVP implies CPC. For a cotorsion pair $`(\mathcal A,\mathcal B)`$ and a module $`X`$, completeness gives a short exact sequence $`0\to B\to A\to X\to0`$ with $`A\in\mathcal A`$ and $`B\in\mathcal B`$. The second approximation sequence is $`0\to X\to B'\to A'\to0`$ with $`B'\in\mathcal B`$ and $`A'\in\mathcal A`$. [Corollary](WvpCpc/GBC/Corollary.lean#L29) · [Completeness](WvpCpc/GBC/Approximations.lean#L78)
 
