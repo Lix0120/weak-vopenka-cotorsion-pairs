@@ -7,7 +7,7 @@ variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model 
 variable {N : NaturalNumbers h} {L : RelationalLanguage N} {P : ForcingOrder h} {X Y d : M}
 noncomputable section
 
-/-- Every decision below p of the value at x gives y. -/
+/-- Below p, every decision of the value at x gives y. -/
 def ForcesValue (P : ForcingOrder h) (d p x y : M) :=
   ∀ q, r q P.carrier → P.Le q p → ∀ z, Decides (h:=h) d q x z → z=y
 

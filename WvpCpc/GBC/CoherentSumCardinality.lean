@@ -43,7 +43,7 @@ theorem carrier_le_words (N : NaturalNumbers h) (I : M) (U : Fields M) :
       have eZ : h.value z i=U 1 := by by_contra ne; exact wi (ew.symm ▸ (chosen mz).2 i mi ne)
       exact eV.trans eZ.symm
 
-/-- An infinite ordinal κ with |U| ≤ κ for the index set P(κ). -/
+/-- For infinite κ with |U| ≤ κ, the index set is P(κ). -/
 theorem exists_exponent (N : NaturalNumbers h) (U : Fields M) :
     ∃ κ, OrdinalIn r κ ∧ SubsetOf r N.set κ ∧ CardLE h (U 0) κ := by
   obtain ⟨a,f,oa,onto⟩ := ModelOps.enumeration_exists h (U 0)
@@ -67,7 +67,7 @@ theorem size_largeSum (N : NaturalNumbers h) (U : Fields M) {κ : M} (ok : Ordin
   exact (carrier_le_words N _ U).trans (CardLE.product_power_bound N ok inf
     (CardLE.words_power_bound N ok inf (CardLE.of_subset (fun _ m => m))) (CardLE.words_power_bound N ok inf (small.trans kpow)))
 
-/-- The internal maps from U into a submodule of a finite power of G admit an injection into θ. -/
+/-- For K a submodule of a finite power of G, |Hom(U,K)| ≤ θ in the model. -/
 theorem hom_count (N : NaturalNumbers h) (R : RingFields M) (U K : Fields M) {κ n : M} (ok : OrdinalIn r κ)
     (inf : SubsetOf r N.set κ) (small : CardLE h (U 0) κ) (mn : r n N.set)
     (sub : SubsetOf r (K 0) (h.functions n (carrier N (h.powerSet κ) U))) :

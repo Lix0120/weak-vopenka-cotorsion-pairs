@@ -26,7 +26,7 @@ theorem map_class {i j : M → M} (ci : h.ClassMap i) (cj : h.ClassMap j) : h.Cl
 def Compatible (lam s : M) := (∀ i, r i lam → r (h.value s i) (T.obj i 0)) ∧
   ∀ j, r j lam → ∀ i, r i j → h.value (T.map i j) (h.value s j) = h.value s i
 
-/-- The canonical map onto the internal inverse limit is bijective at every nonzero limit ordinal. -/
+/-- At each nonzero limit ordinal the canonical map to the internal inverse limit is bijective. -/
 def Continuous := ∀ lam, OrdinalIn r lam → lam ≠ h.emptySet → h.successor (h.unionSet lam) ≠ lam →
   ∀ B s, IsFunction r lam B s → T.Compatible lam s →
     ∃! z, r z (T.obj lam 0) ∧ ∀ i, r i lam → h.value (T.map i lam) z = h.value s i

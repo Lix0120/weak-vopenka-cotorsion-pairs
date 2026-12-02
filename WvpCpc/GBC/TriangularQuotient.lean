@@ -23,8 +23,8 @@ def matrixEquiv : T ≃+* (ring_axioms A).Elements := by
     map_mul' := fun x y => Subtype.ext (encode_mul A x y).symm
     map_add' := fun x y => Subtype.ext (encode_add A x y).symm}
 
-/-- The ordinary quotient of the upper triangular matrices on the elements of R
-is the ring of elements of the material triangular ring. -/
+/-- The matrix quotient in Lemma 4.2 is isomorphic to the
+ring of elements of the internal triangular ring. -/
 def quotientEquiv :
     (Triangular.upper A.Elements ⧸ RingHom.ker (Triangular.forgetCorner A.Elements)) ≃+* (ring_axioms A).Elements :=
   (Triangular.quotientEquiv A.Elements).trans (matrixEquiv A)

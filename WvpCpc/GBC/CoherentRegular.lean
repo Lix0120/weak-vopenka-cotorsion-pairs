@@ -12,7 +12,7 @@ private def rightProduct (R : RingFields M) (p : M) := h.bin (R 4) (h.second p) 
 private theorem rightProduct_class (R : RingFields M) : h.ClassMap (rightProduct h R) :=
   ((h.classMap_const (R 4)).apply h h.classMap_second).apply h (h.classMap_first.comp h h.classMap_second)
 
-/-- The right regular module R_R with scalar table (s,x) ↦ xs. -/
+/-- The right regular module R_R with scalar multiplication (s,x) ↦ xs. -/
 def rightRegular (R : RingFields M) : Fields M := ![R 0,R 1,R 3,
   h.binaryTable (rightProduct_class h R) (X:=fun _ => R 0) (h.classMap_const (R 0)) h.emptySet]
 
@@ -55,7 +55,7 @@ theorem rightRegular_hom_value {R : RingFields M} (hr : RingAxioms h R) {X : Fie
   have e : h.bin (rightRegular h R 3) s (R 2)=s := (rightRegular_mul h ms hr.one_mem).trans (hr.one_mul s ms)
   simpa only [e] using lin.map_smul s ms _ hr.one_mem
 
-/-- Evaluation at 1 identifies Hom_R(R,X) with X. -/
+/-- Hom_R(R,X) ≅ X by evaluation at 1. -/
 theorem rightRegular_hom {R : RingFields M} (hr : RingAxioms h R) {X : Fields M} (mX : RightModule h R X)
     {x : M} (mx : r x (X 0)) :
     ∃! f, Linear h (R 0) (rightRegular h R) X f ∧ h.value f (R 2)=x := by

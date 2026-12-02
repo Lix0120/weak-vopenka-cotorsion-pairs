@@ -8,8 +8,8 @@ universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes}
 noncomputable section
 
-/-- Corollary 3.2. For every I-list, the agreement set is completely ineffable
-in some completely ineffable cardinal above θ. -/
+/-- Corollary 3.2. For each I-list and ordinal θ, some completely
+ineffable κ > θ has a completely ineffable agreement set in κ. -/
 theorem MaterialIneffable.reflects_class_list (N : NaturalNumbers h) (gw : GenericWVP N) {θ : M} (ot : OrdinalIn r θ)
     {U : M → M} (cu : h.ClassMap U) (below : ∀ ξ, ξ ∈ MaterialIneffable.I N → SubsetOf r (U ξ) ξ) :
     ∃ κ, r θ κ ∧ κ ∈ MaterialIneffable.I N ∧ MaterialIneffable.CompletelyIneffable N κ (MaterialIneffable.agreement N cu κ) := by

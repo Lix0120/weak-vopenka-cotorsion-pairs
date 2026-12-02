@@ -9,11 +9,9 @@ import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 /-!
 # Preservation of injective objects
 
-We define a typeclass `Functor.PreservesInjectiveObjects`.
-
-We restate the existing result that if `F ⊣ G` is an adjunction and `F` preserves monomorphisms,
-then `G` preserves injective objects. We show that the converse is true if the codomain of `F` has
-enough injectives.
+Let `F ⊣ G`. If `F` preserves monomorphisms, `G` preserves injective objects
+(`Functor.PreservesInjectiveObjects`). If the codomain of `F` has enough injectives,
+the converse holds.
 -/
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -27,13 +25,13 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 class Functor.PreservesInjectiveObjects (F : C ⥤ D) : Prop where
   injective_obj {X : C} : Injective X → Injective (F.obj X)
 
-/-- See `Functor.injective_obj_of_injective` for a variant taking `Injective X` as an explicit
-argument. -/
+/-- For the explicit hypothesis `h : Injective X`, the corresponding theorem is
+`Functor.injective_obj_of_injective`. -/
 instance Functor.injective_obj (F : C ⥤ D) [F.PreservesInjectiveObjects] (X : C) [Injective X] :
     Injective (F.obj X) :=
   Functor.PreservesInjectiveObjects.injective_obj inferInstance
 
-/-- See `Functor.injective_obj` for a variant taking `Injective X` as a typeclass argument. -/
+/-- For the instance `[Injective X]`, the corresponding instance is `Functor.injective_obj`. -/
 theorem Functor.injective_obj_of_injective (F : C ⥤ D) [F.PreservesInjectiveObjects] {X : C}
     (h : Injective X) : Injective (F.obj X) :=
   Functor.PreservesInjectiveObjects.injective_obj h

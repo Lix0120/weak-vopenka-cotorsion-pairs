@@ -25,7 +25,7 @@ theorem InternalModule.OrdinalSystem.exists_section_of_modelWVP {h : Model r cla
   intro i hi x hx
   simpa only [T.row_value hi,T.row_value ((h.mem_successor _ _).2 (Or.inr hi))] using lower i hi x hx
 
-/-- Corollary 1.2 in every two-sorted model of GBC. -/
+/-- Corollary 1.2. In every GBC model, WVP implies CPC. -/
 theorem satisfiesCPC_of_satisfiesWVP (h : Model r classes) (hw : SatisfiesWVP r classes) :
     SatisfiesCPC r classes := by
   apply (satisfiesCPC_internal_iff h).2

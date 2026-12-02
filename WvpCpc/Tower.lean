@@ -124,7 +124,7 @@ def π (α : Set.Iic δ) (h : α.1 < δ) : a.P (nextStage α h) →ₗ[Rᵐᵒ�
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- A section of a successor map would give `a₀α = a₀,α₊₁ ∘ π ∘ s ∘ f = 0`. -/
+/-- A section of a successor map gives `a₀α = a₀,α₊₁ ∘ π ∘ s ∘ f = 0`. -/
 theorem no_section (α : Set.Iic δ) (h : α.1 < δ)
     (ha : a.map (bot_le : ⊥ ≤ α) ≠ 0)
     (hHom : ∀ g : A α →ₗ[Rᵐᵒᵖ] A (nextStage α h), g = 0) :
@@ -144,7 +144,7 @@ theorem no_section (α : Set.Iic δ) (h : α.1 < δ)
     _ = a.map bot_le (a.π α h z) := (z.2 ⟨α, lt_succ α.1⟩).symm
     _ = 0 := by rw [h₂, map_zero]
 
-/-- Glue a compatible family by taking coordinate `ξ` at stage `ξ+1`. -/
+/-- In the union of a compatible family, coordinate ξ is given by stage ξ+1. -/
 def glue {lam : Set.Iic δ} (hl : IsSuccLimit lam.1) (z : a.tower.limit lam) : a.P lam := by
   let o : Set.Iio lam := ⟨⊥, hl.bot_lt⟩
   let j (ξ : Set.Iio lam) : Set.Iio lam :=

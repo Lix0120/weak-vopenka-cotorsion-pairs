@@ -52,7 +52,7 @@ theorem linear_iff {X : Fields M} {f : M} (ff : IsFunction r (D.colimit t) (X 0)
       rw [smul_ι G hi ma mx,← e hi (h.bin_mem (G.module _ hi).smul_func ma mx),← e hi mx]
       exact (L i hi).map_smul _ ma _ mx
 
-/-- The universal property for every material cocone f in the model. -/
+/-- The universal property of the colimit for each cocone f in the model. -/
 theorem colimit_universal {X : Fields M} {f : M}
     (L : ∀ i, r i (D.index t) → Linear h (R 0) (D.obj t i) X (h.value f i))
     (compat : ∀ i, r i (D.index t) → ∀ j, r j (D.index t) → SubsetOf r i j → ∀ x, r x (D.obj t i 0) →

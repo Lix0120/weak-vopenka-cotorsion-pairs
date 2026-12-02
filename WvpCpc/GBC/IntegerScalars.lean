@@ -6,7 +6,7 @@ universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes} (N : NaturalNumbers h)
 noncomputable section
 
-/-- The points of the integer ring of the model. -/
+/-- The elements of the model's ℤ. -/
 abbrev Element := (axioms N).toAdditive.Element
 
 namespace Element
@@ -22,7 +22,7 @@ instance : CommRing (Element N) := CommRing.ofMinimalAxioms add_assoc zero_add n
 instance : Nontrivial (Element N) := ⟨⟨0,1,fun eqn => zero_ne_one N (congrArg Subtype.val eqn)⟩⟩
 end Element
 
-/-- An internal right integer module gives an ordinary module on its points over the model's integer scalars. -/
+/-- An internal right ℤ-module gives a module over the model's ℤ on its elements. -/
 def moduleOfPoints {X : Fields M} (A : RightModule h (fields N) X) : Module (Element N) A.toAdditive.Element where
   smul a x := ⟨_,h.bin_mem A.smul_func a.2 x.2⟩
   one_smul x := Subtype.ext (A.one_smul _ x.2)

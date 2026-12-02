@@ -8,7 +8,7 @@ variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model 
 noncomputable section
 open scoped Classical
 
-/-- The basis of the free module over a nonzero internal ring is indexed injectively. -/
+/-- Over a nonzero internal ring, distinct indices give distinct basis vectors of the free module. -/
 theorem basis_inj {I x y : M} (nz : k.one ≠ k.zero) (hx : r x I) (e : basis k I x = basis k I y) : x = y := by
   by_contra ne
   have v := congrArg (fun f => h.value f x) e

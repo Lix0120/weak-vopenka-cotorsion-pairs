@@ -40,8 +40,8 @@ private theorem stages_closed (f : Ordinal.{u} → Ordinal.{u}) {α κ : Ordinal
   rw [stages.eq_1] at hκ ⊢
   exact closurePoint_closed _ _ hκ
 
-/-- The WVP implication of Wilson's Theorem 1.6 relative to the ordinals, sets
-and classes represented by Ordinal.{u}, ZFSet.{u} and Set ZFSet.{u}. -/
+/-- Wilson's Theorem 1.6, the implication from WVP for ordinals in Ordinal.{u}, sets in ZFSet.{u},
+and classes in Set ZFSet.{u}. -/
 theorem strong_of_weakVopenka (wvp : WeakVopenka.{u}) (C : Set ZFSet.{u}) :
     ∃ κ : Ordinal.{u}, ∀ β, Nonempty (StrongWitness C κ β) := by
   classical

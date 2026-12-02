@@ -52,7 +52,7 @@ private theorem small_initial_segments {κ X E : M} (ok : OrdinalIn r κ)
     exact (initial i hi _ (res.then_inj bi)).elim
   exact ⟨f,h.IsFunction_of_values ff (fun x hx => sub _ (h.value_mem ff hx)),inj.inj⟩
 
-/-- Minimize a class function on a nonempty set by foundation. -/
+/-- A minimal value of a class function on a nonempty set, by foundation. -/
 private theorem minimize {v : M → M} (cv : h.ClassMap v) {S : M} (ne : ∃ x, r x S) :
     ∃ t, (∃ x, r x S ∧ v x=t) ∧ ∀ y, r y S → ¬r (v y) t := by
   obtain ⟨a,ha⟩ := ne
@@ -183,7 +183,7 @@ private theorem initial_square (N : NaturalNumbers h) {κ : M} (ok : OrdinalIn r
       obtain ⟨_,G⟩ := N.product_injection
       exact ⟨_,N.set,_,omega,F.then_inj G,bound⟩
 
-/-- The model contains an injection α × α → α for every infinite ordinal α. -/
+/-- For every infinite ordinal α, there is an injection α × α → α in the model. -/
 theorem square_injection (N : NaturalNumbers h) {α : M} (oa : OrdinalIn r α) (inf : SubsetOf r N.set α) :
     ∃ f, Injection h (h.product α α) α f := by
   classical

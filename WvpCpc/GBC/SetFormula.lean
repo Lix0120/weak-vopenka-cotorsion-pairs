@@ -69,7 +69,7 @@ private theorem realize_atom₂ {n : ℕ} (v : Fin n → M) (a b : Expr (Fin n))
   change (∃ x y, x = SetTerm.interpret h a v ∧ y = SetTerm.interpret h b v ∧ R x y) ↔ _
   simp
 
-/-- The formulas with set terms compile to the elementary-comprehension scheme. -/
+/-- Realization of a formula with set terms is equivalent to realization of its elementary formula. -/
 theorem realize_compile (p : SetFormula k) {n : ℕ} (σ : ℕ → Expr (Fin n)) (v : Fin n → M) :
     (p.compile σ).realize r K v ↔ p.interpret h K (fun j => SetTerm.interpret h (σ j) v) := by
   induction p generalizing n with

@@ -38,7 +38,7 @@ theorem vertices_in_module {κ b : M} (nonempty : ∃ s, r s κ) (ob : OrdinalIn
   exact CardLE.of_classMap (FreeModule.basis_class k (h.classMap_const B) h.classMap_id)
     (fun _ mx => FreeModule.basis_mem k mx) (fun _ mx _ _ e => FreeModule.basis_inj k (TwoElementRing.zero_ne_one h).symm mx e)
 
-/-- The cotorsion-pair and cardinal argument in §3 after the Ext and Hom calculations. -/
+/-- The precover bound in §3 from the Ext and Hom calculations. -/
 theorem not_cpc_of_orthogonal {κ : M} (nonempty : ∃ s, r s κ)
     (orth : ∀ b, OrdinalIn r b → ∀ a, OrdinalIn r a →
       Orthogonal h (fun _ => ∅) (T.category L κ).algebra.fields

@@ -11,7 +11,7 @@ noncomputable section
 private theorem firstUncountable_exists : ∃ a, OrdinalIn r a ∧ ¬CardLE h a N.set ∧ ∀ i, r i a → CardLE h i N.set :=
   ModelOps.hartogs_exists h N.set
 
-/-- The first uncountable ordinal inside the model. -/
+/-- The first uncountable ordinal of the model. -/
 def omegaOne := N.firstUncountable_exists.choose
 
 theorem omegaOne_ordinal : OrdinalIn r N.omegaOne := N.firstUncountable_exists.choose_spec.1

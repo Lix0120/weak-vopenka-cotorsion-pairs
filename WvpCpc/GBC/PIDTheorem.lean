@@ -13,8 +13,8 @@ variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model 
 namespace ForcingOrder
 variable (P : ForcingOrder h) (C : P.CheckNames)
 
-/-- Forced PID gives a cofinal set with bounded colors in the ground model.
-The ground model may have arbitrary external cardinality. -/
+/-- If a condition forces PID, the coloring
+is bounded on a ground-model cofinal set. -/
 theorem bounded_of_forces_pid (N : NaturalNumbers h) {κ D p : M}
     (ok : OrdinalIn r κ) (inf : SubsetOf r N.set κ) (cc : P.SquareCC κ)
     (upper : ∀ A, SubsetOf r A D → CardLE h A κ → ∃ z, r z D ∧ ∀ x, r x A → SubsetOf r x z)
@@ -61,7 +61,7 @@ theorem bounded_of_forces_pid (N : NaturalNumbers h) {κ D p : M}
 
 end ForcingOrder
 
-/-- Proposition B.1(ii), the P-ideal dichotomy case, in every material GBC model. -/
+/-- The PID case of Proposition B.1(ii) in every GBC model. -/
 theorem proposition_B_1_ii_pid (N : NaturalNumbers h) {κ p : M} (P : ForcingOrder h)
     (ok : OrdinalIn r κ) (inf : SubsetOf r N.set κ) (cc : P.SquareCC κ) (mp : r p P.carrier)
     (big : P.Forces ForcingOrder.uncountableFormula ![P.checkNames.name κ,P.checkNames.name N.set] p)

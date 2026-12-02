@@ -5,7 +5,7 @@ open Set Cardinal BooleanNames
 universe u
 variable {D : Type u}
 
-/-- Recover the ground model and its two sorts from the two-valued principle. -/
+/-- A two-sorted guessing model in the ground model from ISP over the two-element Boolean algebra. -/
 theorem powerModel_of_ISPAt {μ : Cardinal.{u}} (isp : ISPAt (⊤ : Prop) μ.ord) (d : D)
     (C : List (Tag Prop D) → Set (Tag Prop D)) (size : ∀ l, #(C l) < μ) :
     ∃ N : Guessing D, d ∈ N.points ∧ #N.members < μ ∧ ∀ l, (∀ v ∈ l, v ∈ N.members) → C l ⊆ N.members := by

@@ -29,7 +29,7 @@ theorem ColoringHypothesis.stages {N : NaturalNumbers h} {κ H : M} (colors : Co
   rw [smallSubsets_eq]
   exact bounded_of_no_stronglyUnbounded N (colors _ large)
 
-/-- In each cotorsion pair over Rκ, the module k has a precover by the left class. -/
+/-- For every cotorsion pair over Rκ, the module k̲ has a precover by the left class. -/
 def PrecoverAssertion (N : NaturalNumbers h) (κ S : M) := ∀ C : Fin 2 → Set M, (∀ l, C l ∈ classes) →
   IsPair h C (twoElementAlgebra N κ S).fields → ∃ P p, IsPrecover h C (twoElementAlgebra N κ S).fields
     P (Presheaf.linearization N (Presheaf.terminal h) κ S).fields p

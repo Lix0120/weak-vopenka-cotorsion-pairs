@@ -16,7 +16,8 @@ theorem extension_shortExact (K : ShortComplex C) {Z : C} (h : K.X₃ ⟶ Z)
     (w : K.g ≫ h = 0) : (extension K h w).ShortExact :=
   (shortExact_iff_degreewise _).2 (degreewise_shortExact K h w)
 
-/-- Quotient the monomorphism in degree two by the common image of the differentials. -/
+/-- A morphism of complexes that is epic in degree one and monic in degree two gives a monomorphism
+on the cokernels of the last differentials. -/
 theorem mono_cokernel_map {K P : ShortComplex C} (j : K ⟶ P) [Epi j.τ₂] [Mono j.τ₃] :
     Mono ((cokernelFunctor C).map j) := by
   let a := pushout.inl j.τ₃ (cokernel.π K.g)

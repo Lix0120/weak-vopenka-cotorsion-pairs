@@ -18,18 +18,11 @@ import Mathlib.CategoryTheory.Preadditive.Yoneda.Limits
 /-!
 # The Gabriel-Popescu theorem
 
-We prove the following Gabriel-Popescu theorem: if `C` is a Grothendieck abelian category and
-`G` is a separator, then the functor `preadditiveCoyonedaObj G : C ⥤ ModuleCat (End G)ᵐᵒᵖ` sending
-`X` to `Hom(G, X)` is fully faithful and has an exact left adjoint.
-
-We closely follow the elementary proof given by Barry Mitchell.
-
-## Future work
-
-The left adjoint `tensorObj G` actually exists as soon as `C` is cocomplete and additive, so the
-construction could be generalized.
-
-The theorem as stated here implies that `C` is a Serre quotient of `ModuleCat (End R)ᵐᵒᵖ`.
+Let `G` be a separator of a Grothendieck abelian category `C`. By Mitchell's proof,
+`preadditiveCoyonedaObj G : C ⥤ ModuleCat (End G)ᵐᵒᵖ`, given by `X ↦ Hom(G, X)`,
+is fully faithful and has an exact left adjoint `tensorObj G`. Thus,
+`C` is a Serre quotient of `ModuleCat (End G)ᵐᵒᵖ`.
+Cocompleteness and additivity of `C` suffice for the existence of the left adjoint.
 
 ## References
 
@@ -68,11 +61,11 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [IsGrothendieckAbelian.{v} C]
 instance {G : C} : (preadditiveCoyonedaObj G).IsRightAdjoint :=
   isRightAdjoint_of_preservesLimits_of_isCoseparating (isCoseparator_coseparator _) _
 
-/-- The left adjoint of the functor `Hom(G, ·)`, which can be thought of as `· ⊗ G`. -/
+/-- The functor `M ↦ M ⊗ G` is left adjoint to `X ↦ Hom(G, X)`. -/
 noncomputable def tensorObj (G : C) : ModuleCat (End G)ᵐᵒᵖ ⥤ C :=
   (preadditiveCoyonedaObj G).leftAdjoint
 
-/-- The tensor-hom adjunction `(· ⊗ G) ⊣ Hom(G, ·)`. -/
+/-- The tensor-hom adjunction between `M ↦ M ⊗ G` and `X ↦ Hom(G, X)`. -/
 noncomputable def tensorObjPreadditiveCoyonedaObjAdjunction (G : C) :
     tensorObj G ⊣ preadditiveCoyonedaObj G :=
   Adjunction.ofIsRightAdjoint _
@@ -84,7 +77,7 @@ namespace GabrielPopescuAux
 
 open CoproductsFromFiniteFiltered
 
-/-- This is the map `⨁ₘ G ⟶ A` induced by `M ⟶ Hom(G, A)`. -/
+/-- The map `⨁ₘ G ⟶ A` induced by `M ⟶ Hom(G, A)`. -/
 noncomputable def d {G A : C} {M : ModuleCat (End G)ᵐᵒᵖ}
     (g : M ⟶ ModuleCat.of (End G)ᵐᵒᵖ (G ⟶ A)) : ∐ (fun (_ : M) => G) ⟶ A :=
   Sigma.desc fun (m : M) => g m
@@ -95,7 +88,7 @@ theorem ι_d {G A : C} {M : ModuleCat (End G)ᵐᵒᵖ} (g : M ⟶ ModuleCat.of 
   simp [d]
 
 attribute [local instance] IsFiltered.isConnected in
-/-- This is the "Lemma" in [mitchell1981]. -/
+/-- The lemma in [mitchell1981]. -/
 theorem kernel_ι_d_comp_d {G : C} (hG : IsSeparator G) {A B : C} {M : ModuleCat (End G)ᵐᵒᵖ}
     (g : M ⟶ ModuleCat.of (End G)ᵐᵒᵖ (G ⟶ A)) (hg : Mono g)
     (f : M ⟶ ModuleCat.of (End G)ᵐᵒᵖ (G ⟶ B)) :
@@ -136,7 +129,7 @@ end GabrielPopescuAux
 
 open GabrielPopescuAux
 
-/-- Faithfulness follows because `G` is a separator, see
+/-- Since `G` is a separator, `preadditiveCoyonedaObj G` is faithful by
 `isSeparator_iff_faithful_preadditiveCoyonedaObj`. -/
 theorem GabrielPopescu.full (G : C) (hG : IsSeparator G) : (preadditiveCoyonedaObj G).Full where
   map_surjective {A B} f := by
@@ -164,7 +157,7 @@ theorem GabrielPopescu.preservesInjectiveObjects (G : C) (hG : IsSeparator G) :
     · rw [ModuleCat.mono_iff_injective]
       aesop_cat
 
-/-- Right exactness follows because `tensorObj G` is a left adjoint. -/
+/-- As a left adjoint, `tensorObj G` is right exact. -/
 theorem GabrielPopescu.preservesFiniteLimits (G : C) (hG : IsSeparator G) :
     PreservesFiniteLimits (tensorObj G) := by
   have := preservesInjectiveObjects G hG

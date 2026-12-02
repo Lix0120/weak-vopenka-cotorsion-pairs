@@ -51,7 +51,7 @@ theorem forClasses_ex {k n : ℕ} (K : Fin k → P.ClassName) (φ : Elementary k
     obtain ⟨t,mt,tq,x,yes⟩ := f q mq qp
     exact no x t mt tq yes
 
-/-- The forcing maximum principle in a material GBC model, with class parameters. -/
+/-- The forcing maximum principle with class parameters in a GBC model. -/
 theorem maximumPrinciple {k n : ℕ} (K : Fin k → P.ClassName) (φ : Elementary k (n+1)) (v : Fin n → M) {p : M}
     (mp : r p P.carrier) (yes : P.ForClasses K φ.ex v p) : ∃ x, P.ForClasses K φ (Fin.cons x v) p := by
   let F := {z | P.ForClasses K φ (Fin.cons (h.second z) v) (h.first z)}

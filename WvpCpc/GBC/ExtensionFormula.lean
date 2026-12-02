@@ -90,7 +90,7 @@ end AlgebraFormula
 namespace InternalModule.ExtensionAlong
 variable {h} {R : RingFields M} {B E A : Fields M} {j p : M}
 
-/-- One internal class selects the pushed-out extension for every surjection out of B. -/
+/-- A class choice of a pushout extension for each surjection from B. -/
 theorem choice (ring : RingAxioms h R) (hB : RightModule h R B) (hE : RightModule h R E) (hA : RightModule h R A)
     (seq : ExactSequence h (R 0) B E A j p) : ∃ F : M → M, h.ClassMap F ∧
       ∀ (C : Fields M) (t : M), RightModule h R C → Linear h (R 0) B C t →

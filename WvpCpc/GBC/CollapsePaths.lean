@@ -7,8 +7,8 @@ variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model 
 variable (N : NaturalNumbers h)
 noncomputable section
 
-/-- Dependent choices on the finite conditions of Coll(ω,X). At each extension the state
-extends the old state and its domain contains the requested vertex. -/
+/-- Dependent choice on the finite conditions of Coll(ω,X). Each new state
+extends the previous state and its domain contains the given vertex. -/
 theorem collapse_path (X : M) {start : M} {good : M → Prop} (cg : {s | good s} ∈ classes) (gs : good start)
     {domain : M → M} (cd : h.ClassMap domain) {Extends : M → M → Prop}
     (ce : ∀ {s t : M → M}, h.ClassMap s → h.ClassMap t → {p | Extends (s p) (t p)} ∈ classes)

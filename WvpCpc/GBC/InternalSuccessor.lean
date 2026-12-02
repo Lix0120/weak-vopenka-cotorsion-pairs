@@ -114,7 +114,7 @@ private theorem interpret_extension (ρ : ℕ → M) : (extensionFormula 1).inte
   · rintro ⟨X,K,E,j,p,he⟩
     exact ⟨X 0,X 1,X 2,X 3,K 0,K 1,K 2,K 3,E 0,E 1,E 2,E 3,j,p,he⟩
 
-/-- The class of candidate nonsplit extensions from Corollary 1.2 in any GBC model. -/
+/-- The class of nonsplit extensions in the successor step of Corollary 1.2. -/
 theorem extensions_mem (hC : ∀ i, C i ∈ classes) : Extensions h C R ∈ classes := by
   let σ : ℕ → Expr (Fin 6) := fun n => .var (match n with | 0 => 1 | 1 => 2 | 2 => 3 | 3 => 4 | 4 => 5 | _ => 0)
   have H := SetFormula.comprehension h C (extensionFormula 1) σ R hC

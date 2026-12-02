@@ -34,8 +34,8 @@ private theorem tagList_ext {a b : List (D ⊕ Set D)}
       simp only [List.map_cons,List.cons.injEq] at h k ⊢
       exact ⟨tag_ext h.1 k.1,ih h.2 k.2⟩
 
-/-- Restrict a material guessing model to an arbitrary set and its powerset,
-with closure under a given small-valued club function on both sorts. -/
+/-- The restriction of a guessing model to a set and its powerset is closed under the given club
+function on both sorts. -/
 theorem powerModel_of_isp {μ : Cardinal.{u}} (hm : ℵ₀ < μ) (reg : μ.IsRegular) (isp : ISP μ)
     (C : List (D ⊕ Set D) → Set (D ⊕ Set D)) (hc : ∀ l, #(C l) < μ) :
     ∃ N : Guessing D, #N.members < μ ∧ ∀ l, (∀ x ∈ l, x ∈ N.members) → C l ⊆ N.members := by

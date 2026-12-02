@@ -135,7 +135,7 @@ theorem realize_uncountableFormula (A B : M) :
   change (cardinalLEFormula.realize r Fin.elim0 ![A,B] → False) ↔ _
   rw [realize_cardinalLEFormula h]
 
-/-- The P-ideal dichotomy, with parameter ω. -/
+/-- The P-ideal dichotomy with parameter ω. -/
 def pidAllFormula : Elementary 0 1 := (SetFormula.all 1 PIDSyntax.dichotomy).compile fun _ => .var 0
 
 theorem realize_pidAllFormula (N : NaturalNumbers h) :

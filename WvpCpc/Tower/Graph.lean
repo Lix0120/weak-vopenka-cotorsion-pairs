@@ -30,8 +30,7 @@ def AbelianTowerHasSection : Prop :=
     (∀ lam : Ordinal.{u}, IsSuccLimit lam → Function.Bijective (T.toOrdinalLimit lam)) →
     ∃ (α : Ordinal.{u}) (s : A α →ₗ[ℤᵐᵒᵖ] A (succ α)), (T.map (le_succ α)).comp s = LinearMap.id
 
-/-- Przeździecki, Theorem 3.14: the canonical additive extension of `F.map`
-is bijective on every hom group.
+/-- Przeździecki, Theorem 3.14. The additive extension of `F.map` is bijective on each hom group.
 [Adv. Math. 257 (2014)](https://www.sciencedirect.com/science/article/pii/S0001870814000784). -/
 def AlmostFull (F : DirectedGraph.{u} ⥤ ModuleCat.{u} ℤᵐᵒᵖ) : Prop :=
   ∀ (X Y : DirectedGraph.{u}), Function.Bijective (FreeAbelianGroup.lift

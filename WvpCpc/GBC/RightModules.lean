@@ -33,7 +33,7 @@ theorem Axioms.oppositePresentation {R : RingCode.{u}} (h : R.Axioms) :
   · exact fun x y => h.toAdditiveAxioms.val_add x.unop y.unop
   · exact fun x y => h.val_mul y.unop x.unop
 
-/-- The ring with multiplication reversed in the scalar type S. -/
+/-- The opposite ring of the scalar ring S. -/
 def ofOpposite (S : Type u) [Ring S] : RingCode.{u} :=
   ⟨InverseSystem.Material.carrier S,element (0 : S),element (1 : S),InverseSystem.Material.binary (·+· : S → S → S),
     InverseSystem.Material.binary (fun x y : S => y*x)⟩

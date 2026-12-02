@@ -51,8 +51,8 @@ theorem complete_iff (A B : Set ZFSet.{u}) : R.Complete A B ↔ ModuleCode.Compl
 
 end RingCode
 
-/-- CPC over all material unital rings, with the two predicates in the indicated class part.
-A ring has five set fields. A module has four set fields. All arrows and both approximation sequences are sets. -/
+/-- CPC for unital rings with the two module classes in the given collection of classes. A ring
+has five set fields and a module has four. The arrows and approximation sequences are sets. -/
 def ModelCPC (classes : Set (Set ZFSet.{u})) : Prop :=
   ∀ (R : RingCode.{u}), R.Axioms → ∀ A ∈ classes, ∀ B ∈ classes, R.IsPair A B → R.Complete A B
 
@@ -65,7 +65,7 @@ theorem modelCPC_of_cpc (classes : Set (Set ZFSet.{u})) (cpc : CPC.{u,u}) : Mode
   have H := (RingCode.pair_iff r A B).1 h
   exact (RingCode.complete_iff r A B).2 (H.complete_iff.2 (cpc (Members R.carrier) _ _ H.objectClass_pair))
 
-/-- In the full class model the material CPC assertion and CPC for rings and modules in Type u agree. -/
+/-- In the full class model, CPC is equivalent to CPC for rings and modules in Type u. -/
 theorem full_modelCPC_iff : ModelCPC (Set.univ : Set (Set ZFSet.{u})) ↔ CPC.{u,u} := by
   refine ⟨?_,modelCPC_of_cpc _⟩
   intro H

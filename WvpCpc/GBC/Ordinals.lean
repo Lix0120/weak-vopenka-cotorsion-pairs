@@ -36,7 +36,7 @@ theorem ordinalSet_rank {x : ZFSet.{u}} (hx : x.IsOrdinal) : ordinalSet x.rank =
       · exact e ▸ eq.symm ▸ hy
     · exact fun hz => mem_ordinalSet_iff.2 ⟨z.rank,ZFSet.rank_lt_of_mem hz,ih z hz (hx.mem hz)⟩
 
-/-- The ordinals in the material universe are precisely the indices of the ordinal towers. -/
+/-- The ordinals of the material universe index the towers. -/
 theorem isOrdinal_iff {x : ZFSet.{u}} : x.IsOrdinal ↔ ∃ α : Ordinal.{u}, ordinalSet α = x :=
   ⟨fun h => ⟨_,ordinalSet_rank h⟩,fun ⟨α,e⟩ => e ▸ isOrdinal_ordinalSet α⟩
 

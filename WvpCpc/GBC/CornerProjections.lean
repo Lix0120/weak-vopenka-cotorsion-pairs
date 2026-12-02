@@ -66,7 +66,7 @@ theorem mask_self_coeff {A : M} (ha : r A (smallSubsets h H I)) (b : Point (r :=
     (v : Vector k (D.reducedBasis F z A)) : coeff k (D.mask F k z A A b.1 v) b = coeff k v b := by
   rw [mask,coeff_project,if_pos ((D.mem_pointFiber F z).2 ⟨b.2,D.point_self F sub ha ((D.mem_reducedBasis F).1 b.2).1⟩)]
 
-/-- Every set of indices with nonzero projections has internal finite cardinality. -/
+/-- The set of indices with nonzero projections is internally finite. -/
 theorem finite_masks {A U E : M} (v : Vector k (D.reducedBasis F z U))
     (nz : ∀ b, r b E → D.mask F k z A U b v ≠ 0) : ∃ n, k.naturals.HasSize E n := by
   obtain ⟨nmem,w,_,onto⟩ := support_hasSize k v.2

@@ -85,7 +85,7 @@ structure Charts (H I S : M) where
   back_class : h.ClassMap back
   chart : ∀ U, r U (smallSubsets h H I) → Chart (h:=h) S H U (rep U) (inc U) (back U)
 
-/-- Choose all the isomorphisms at once by global choice in the GBC model. -/
+/-- By global choice, choose the isomorphisms for all induced subgraphs of size ≤ |I| in the model. -/
 theorem charts {I S : M} (sk : ∀ G, IsGraph r G → (∃ f, Injection h (h.first G) I f) →
     ∃! K, r K S ∧ Isomorphic h G K) (H : M) : Nonempty (Charts (h:=h) H I S) := by
   let pred := {p | Chart (h:=h) S H (h.first p) (h.first (h.second p)) (h.first (h.second (h.second p))) (h.second (h.second (h.second p)))}

@@ -20,7 +20,7 @@ theorem support_class {I v : M → M} (cI : h.ClassMap I) (cv : h.ClassMap v) :
 theorem mem_support {I v i : M} : r i (support k I v) ↔ r i I ∧ h.value v i ≠ k.zero := by
   simp only [support,h.mem_classSection,Set.mem_setOf_eq,h.first_pair,h.second_pair]
 
-/-- The support admits an injection into a natural number of the model. -/
+/-- The support is finite in the model. -/
 theorem support_finite {I v : M} (hv : r v (coefficients k I)) :
     ∃ n, r n k.naturals.set ∧ ∃ f, Injection h (support k I v) n f := by
   obtain ⟨_,w,hw,cover⟩ := (mem_carrier k.naturals _).1 hv
@@ -35,7 +35,7 @@ theorem support_finite {I v : M} (hv : r v (coefficients k I)) :
   rw [ev i hi,ev j hj] at eq
   exact (pre i hi).2.symm.trans ((congrArg (h.value w) eq).trans (pre j hj).2)
 
-/-- Each nonzero output coordinate comes from a generator in the support of the input. -/
+/-- Each nonzero coordinate of the image is in the support of the image of a basis vector in the original support. -/
 theorem mem_support_linear {I J f : M} (hf : Linear h k.carrier (fields k I) (fields k J) f)
     (v : Vector k I) {j : M} (hj : r j (support k J (h.value f v.1))) :
     ∃ i, r i (support k I v.1) ∧ r j (support k J (h.value f (basis k I i))) := by
@@ -94,7 +94,7 @@ theorem support_map_injection {I J f : M} (hf : IsFunction r I J f) (v : Vector 
       ∀ j, r j (support k J (h.value (map k I J f) v.1)) → h.value f (h.value g j) = j :=
   support_injection ((h.classMap_const f).apply h h.classMap_id) (fun _ hj => mem_support_map k hf v hj)
 
-/-- An induced map of free modules kills no nonzero vector supported at a single generator. -/
+/-- A nonzero multiple of a single basis vector has nonzero image under the induced map of free modules. -/
 theorem eq_zero_of_subsingleton_support {I J f : M} (hf : IsFunction r I J f) (v : Vector k I)
     (one : ∀ i, r i (support k I v.1) → ∀ j, r j (support k I v.1) → i = j)
     (image : h.value (map k I J f) v.1 = zero k J) : v = 0 := by

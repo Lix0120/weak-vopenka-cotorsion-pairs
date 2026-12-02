@@ -60,7 +60,7 @@ structure BoundedExtension (h : Model r classes) (R : RingFields M) (X : Fields 
   inclusion : IsSubmodule h R X E
   essential : Essential h R X E (h.identity (X 0))
 
-/-- Every proper essential extension over X has a copy on the fixed carrier extending E literally. -/
+/-- A proper essential extension of E over X gives a larger bounded essential extension containing E as a submodule. -/
 theorem BoundedExtension.larger (ring : RingAxioms h R) (hX : RightModule h R X)
     (e : BoundedExtension h R X (h.extensionCarrier (X 0) (h.functions (R 0) (X 0))) E)
     {i : M} (hY : RightModule h R Y) (I : Linear h (R 0) E Y i)

@@ -78,7 +78,7 @@ theorem nice_restriction {D a x p : M} (mp : r p P.carrier) (mx : r x D) :
 
 end CheckNames
 
-/-- A generic filter meets every dense material subset of the partial order. -/
+/-- A generic filter meets every dense subset of the forcing in the ground model. -/
 structure Generic (G : Set M) : Prop where
   typed : ∀ {p}, p ∈ G → r p P.carrier
   inhabited : G.Nonempty

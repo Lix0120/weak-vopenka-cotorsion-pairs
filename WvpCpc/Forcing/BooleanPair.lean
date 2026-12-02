@@ -26,7 +26,7 @@ structure ClassName where
   mem : C → B
   invariant : ∀ b X Y, F.LocalIso b X Y → b ⊓ mem X ≤ mem Y
 
-/-- Every extension has a section where the Boolean value holds. -/
+/-- Every extension of X by Y has a section on the Boolean value b. -/
 def Orth (b : B) (X Y : C) : Prop :=
   ∀ (Z : C) (i : Y ⟶ Z) (q : Z ⟶ X) (w : i ≫ q = 0), (ShortComplex.mk i q w).ShortExact →
     ∃ s : X ⟶ Z, s ≫ q = (F.part b).app X

@@ -71,8 +71,8 @@ theorem extend_eq (T : InverseSets.{u,v} D) {H : Set D} (hc : IsCofinal H) (s hs
     (T.extend hc s hs).val i = s i hi :=
   hs i hi _ (hc i).choose_spec.1 (hc i).choose_spec.2
 
-/-- The coloring argument in the proof of Theorem 2.1.  Only finitely many coordinates
-fail to have a section through the chosen value at a fixed index. -/
+/-- In the coloring argument of Theorem 2.1, the set of coordinates with no section through the
+chosen value at a fixed index is finite. -/
 theorem finite_exceptions {B : Type w} (hc : BoundedSubadditive D) (T : B → InverseSets.{u,v} D)
     (y : ∀ b i, (T b).obj i)
     (finiteDiff : ∀ {i j : D} (h : i ≤ j), {b | (T b).res h (y b j) ≠ y b i}.Finite)

@@ -28,7 +28,7 @@ private theorem fresh_subset {E W f : M} (ff : IsFunction r E W f)
     obtain rfl := inj y hy x hx eqn
     exact no (sd ▸ hm)⟩)
 
-/-- Relabel T inside a fixed set, preserving all the old elements of E. -/
+/-- For the embedding i : E → T, there is an embedding g of T into the fixed carrier with g(i(x)) = x for x ∈ E. -/
 theorem extend_embedding {X W E T i t : M} (sub : SubsetOf r E (h.extensionCarrier X W))
     (fi : IsFunction r E T i) (ft : IsFunction r T W t)
     (ii : ∀ x, r x E → ∀ y, r y E → h.value i x = h.value i y → x = y)

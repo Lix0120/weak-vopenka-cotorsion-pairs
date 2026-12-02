@@ -94,7 +94,7 @@ theorem enumeration_exists (A : M) : ∃ a f, OrdinalIn r a ∧ Surjection h a A
     exact na (fresh oa).1
   · exact ⟨h.emptySet,h.emptySet,h.empty_ordinal,⟨⟨fun z hz => (h.not_mem_empty _ hz).elim,fun z hz => (h.not_mem_empty _ hz).elim⟩,fun y hy => (ne ⟨y,hy⟩).elim⟩⟩
 
-/-- The least ordinal mapping onto a given set. -/
+/-- The least ordinal α with a surjection α → A. -/
 theorem initial_ordinal (A : M) : ∃ a f, OrdinalIn r a ∧ Surjection h a A f ∧ ∀ i, r i a → ∀ g, ¬Surjection h i A g := by
   let C := {p | Surjection h (h.first p) A (h.second p)}
   have cc : C ∈ classes := surjection_class h h.classMap_first (h.classMap_const A) h.classMap_second

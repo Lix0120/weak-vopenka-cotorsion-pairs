@@ -7,8 +7,8 @@ variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model 
 variable (N : NaturalNumbers h)
 noncomputable section
 
-/-- Iteration of a countable closure operation along ω₁. Every countable subset
-of the union is in one stage. -/
+/-- Iteration of countable closure along ω₁. Every countable
+subset of the union is contained in one stage. -/
 theorem countable_hull (start : M) {step : M → M} (cs : h.ClassMap step)
     (extensive : ∀ K, SubsetOf r K (step K))
     (small : ∀ K, CardLE h K N.set → CardLE h (step K) N.set) :

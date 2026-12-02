@@ -119,7 +119,7 @@ theorem pullback_exact (ring : RingAxioms h R) {B E A V : Fields M} (hB : RightM
   obtain ⟨H,i,q,g,mH,ex,lin,comm,_,_⟩ := pullback_exact_points h ring hB hE hA hV seq hf
   exact ⟨H,i,q,g,mH,ex,lin,comm⟩
 
-/-- Ext¹(V,B) = 0 lifts every map from V through a short exact sequence with kernel B. -/
+/-- If Ext¹(V,B) = 0, every map from V lifts through a short exact sequence with kernel B. -/
 theorem lift_of_orthogonal (C : Fin 2 → Set M) (ring : RingAxioms h R) {B E A V : Fields M} (hB : RightModule h R B) (hE : RightModule h R E)
     (hA : RightModule h R A) (hV : RightModule h R V) (orth : Orthogonal h C R V B) {j p f : M} (seq : ExactSequence h (R 0) B E A j p)
     (hf : Linear h (R 0) V A f) : ∃ g, Linear h (R 0) V E g ∧ ∀ x, r x (V 0) → h.value p (h.value g x) = h.value f x := by

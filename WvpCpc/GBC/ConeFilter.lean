@@ -7,7 +7,7 @@ universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes}
 noncomputable section
 
-/-- For a family in the filter indexed by a set of size at most κ, a filter member lies in every member of the family. -/
+/-- Every family of at most κ members of the filter has a lower bound under inclusion in the filter. -/
 def FilterComplete (h : Model r classes) (κ F : M) := ∀ A, SubsetOf r A F → CardLE h A κ →
   ∃ b, r b F ∧ ∀ a, r a A → SubsetOf r b a
 

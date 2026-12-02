@@ -6,7 +6,7 @@ universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes}
 variable {R : RingFields M} {X B E A : Fields M} {j p f g : M}
 
-/-- Two lifts through an extension agree when Hom(X,B) vanishes. -/
+/-- If Hom(X,B) = 0, two lifts through the same extension agree. -/
 theorem ExactSequence.equal_lifts (e : ExactSequence h (R 0) B E A j p)
     (hX : RightModule h R X) (hB : RightModule h R B) (hE : RightModule h R E) (hA : RightModule h R A)
     (hf : Linear h (R 0) X E f) (hg : Linear h (R 0) X E g)

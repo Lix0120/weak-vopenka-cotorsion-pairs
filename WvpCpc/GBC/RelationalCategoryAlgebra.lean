@@ -65,7 +65,7 @@ def monoid : MaterialMonoidWithZero h where
   mul_one x _ := Basis.mul_one h x
   assoc := C.assoc
 
-/-- The unital category algebra over the field with two elements. -/
+/-- The unital category algebra over 𝔽₂. -/
 def algebra := ContractedMonoidRing.algebra (TwoElementRing.coefficients N) C.monoid
 
 theorem algebra_ring : RingAxioms h C.algebra.fields := C.algebra.ring

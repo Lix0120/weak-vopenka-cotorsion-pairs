@@ -34,8 +34,8 @@ private def prior (z : M) := h.imageWith h.classMap_id (h.second z) (graphInject
 private theorem prior_class : h.ClassMap T.prior :=
   h.classMap_imageWith h.classMap_id h.classMap_second (classMap_graphInjections h h.classMap_first (h.classMap_second.comp h T.obj_class))
 
-/-- The disjoint union of Hom(C,Hᵢ), Inj(C,H₀), and the earlier Inj(C,Hⱼ) of §2.
-Here H₀ is the complete graph on X and the ordinal indices enumerate the subsequent stages. -/
+/-- The disjoint union of Hom(C,Hᵢ), Inj(C,H₀), and the earlier Inj(C,Hⱼ) in §2.
+The graph H₀ is complete on X. The ordinal indices are the subsequent stages. -/
 def presheaf (X i C : M) :=
   let homs := h.imageWith h.classMap_id h.emptySet (graphHoms h C (T.obj i))
   let base := h.imageWith h.classMap_id h.emptySet (graphInjections h C (completeGraph h X))

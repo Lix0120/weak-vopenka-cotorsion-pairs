@@ -48,7 +48,7 @@ theorem list_family (oA : OrdinalIn r A) : MaterialIneffable.ListFamily h κ c.f
   tail _ ms _ mη := positive_tail c oA ms mη
   lists := list_property c oA
 
-/-- The named ordinal class and the named list give the agreement set in the ground family. -/
+/-- The named ordinal class and list give the agreement set in the ground family. -/
 theorem named_agreement {T t l a : M} (oA : OrdinalIn r A)
     (TA : SubsetOf r T A) (ml : r l (lists h A)) (mt : r κ t)
     (namedSet : ∀ {p}, r p P.carrier → D.sets p T t)

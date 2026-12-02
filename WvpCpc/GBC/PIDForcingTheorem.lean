@@ -50,7 +50,7 @@ private theorem orClass {A B : M → Prop} (a : {v | A v} ∈ classes) (b : {v |
   change A t ∨ B t ↔ (¬A t → B t)
   tauto
 
-/-- Interpretation of a class name in the generic quotient. -/
+/-- The value of a class name in the generic quotient. -/
 def classVal (S : P.ClassName) : Set g.Extension := fun z => Quotient.liftOn z (fun a => ∃ p ∈ G, S.holds a p) (by
   intro a b ab
   have e := g.val_eq.2 ab

@@ -44,14 +44,14 @@ theorem localIso_iff (b : B) (X Y : C) : F.LocalIso b X Y ↔
     · simp only [assoc,← assoc V.i V.p,V.i_p,id_comp,Iso.hom_inv_id_assoc,U.p_i]
     · simp only [assoc,← assoc U.i U.p,U.i_p,id_comp,Iso.inv_hom_id_assoc,V.p_i]
 
-/-- Ext orthogonality over a Boolean value, using the modules restricted to that value. -/
+/-- Ext orthogonality of the restrictions of X and Y to the Boolean value b. -/
 def LocalExt (b : B) (X Y : C) : Prop := ExtOrth (F.restrict b X).obj (F.restrict b Y).obj
 
 structure LocalCotorsionPair (A D : F.ClassName) : Prop where
   left : ∀ b X, b ≤ A.mem X ↔ ∀ c ≤ b, ∀ Y, c ≤ D.mem Y → F.LocalExt c X Y
   right : ∀ b Y, b ≤ D.mem Y ↔ ∀ c ≤ b, ∀ X, c ≤ A.mem X → F.LocalExt c X Y
 
-/-- An extension splits on a Boolean value if and only if the restricted modules are orthogonal. -/
+/-- The restrictions of X and Y to b are orthogonal iff every extension of X by Y splits on b. -/
 theorem localExt_iff_partial_sections (b : B) (X Y : C) : F.LocalExt b X Y ↔ F.Orth b X Y := by
   let U := F.restrict b X
   let V := F.restrict b Y

@@ -40,9 +40,9 @@ theorem size_bound : ∃ b : M → M, h.ClassMap b ∧ ∀ X, OrdinalIn r (b X) 
   exact h.mem_irrefl i (((h.ordinal_subset (h.ordinalBound_ordinal _) oi).2 above) _ below)
 
 include T in
-/-- In §3 the reverse system can be chosen above any given size, with strict
-growth of the vertex cardinalities. All homomorphism names still agree with
-the chosen ground maps. -/
+/-- Above each size bound, choose the reverse system in §3
+with strictly increasing vertex cardinalities. Every
+homomorphism name agrees with the corresponding ground map. -/
 theorem thin (X : M) : ∃ U : L.GenericReverseSystem,
     (∀ i, OrdinalIn r i → ∀ f, ¬Injection h (h.first (U.obj i)) X f) ∧
     ∀ j, OrdinalIn r j → ∀ i, r i j → ∀ f, ¬Injection h (h.first (U.obj j)) (h.first (U.obj i)) f := by

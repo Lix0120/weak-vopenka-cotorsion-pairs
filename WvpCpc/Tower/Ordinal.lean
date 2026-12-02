@@ -9,7 +9,7 @@ variable {R : Type v} [Ring R] {A : Ordinal.{u} → Type u}
   [∀ α, AddCommGroup (A α)] [∀ α, Module Rᵐᵒᵖ (A α)]
   (a : InverseSystem Rᵐᵒᵖ A)
 
-/-- Restrict the system to the ordinals at most `δ`. -/
+/-- The restriction to the ordinals at most `δ`. -/
 def restrict (δ : Ordinal.{u}) : InverseSystem Rᵐᵒᵖ (fun α : Set.Iic δ => A α.1) where
   map h := a.map h
   map_self α := a.map_self α.1
@@ -24,7 +24,7 @@ instance small_stage (α : Ordinal.{u}) :
 noncomputable abbrev ordinalStage (α : Ordinal.{u}) : Type u :=
   Shrink.{u} ((a.restrict α).P (⟨α,le_refl α⟩ : Set.Iic α))
 
-/-- Identifying the stage computed in `[0,α]` with its copy in `[0,δ]`. -/
+/-- The identification of stage α in the intervals [0,α] and [0,δ]. -/
 noncomputable def stageEquiv {δ : Ordinal.{u}} (α : Set.Iic δ) :
     a.ordinalStage α.1 ≃ₗ[Rᵐᵒᵖ] (a.restrict δ).P α :=
   (Shrink.linearEquiv _ Rᵐᵒᵖ).trans

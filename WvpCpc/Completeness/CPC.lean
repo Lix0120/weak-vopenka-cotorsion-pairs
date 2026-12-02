@@ -9,8 +9,8 @@ open CategoryTheory CategoryTheory.Limits Order
 universe u
 noncomputable section
 
-/-- Corollary 1.2. Weak Vopěnka's principle gives completeness of every
-cotorsion pair of right modules at the same universe level. -/
+/-- Corollary 1.2. Weak Vopěnka's principle gives completeness of every cotorsion pair of right
+modules in universe u. -/
 theorem corollary_1_2 (wvp : WeakVopenka.{u}) : CPC.{u,u} := by
   intro R _ A B hAB
   apply complete_of_precovers hAB

@@ -109,7 +109,8 @@ private theorem bridge_roots {X : ColoredGraph.{u}} {k} {a : ZMod (cycleLength 0
   cases h
   exact ⟨rfl,rfl⟩
 
-/-- The bridge from the zero vertex of the first cycle fixes the zero of every cycle. -/
+/-- A homomorphism between the graphs fixes each cycle point. The edges between the cycles fix their
+zero vertices. -/
 theorem fixes_cycles {X Y : ColoredGraph.{u}} (f : withCycles X ⟶ withCycles Y)
     (n : ℕ) (j : ZMod (cycleLength n)) : action f (.cycle n j) = .cycle n j := by
   choose rot hrot using maps_cycle f

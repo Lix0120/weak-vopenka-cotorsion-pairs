@@ -90,8 +90,8 @@ private theorem sup_subset {X Y Z : M} (sub : ∀ n, r n X → r n Y ∨ r n Z) 
   exact h.mem_unionPair.2 ((sub t ht).elim (fun m => Or.inl ((h.mem_unionSet _ _).2 ⟨t,m,nt⟩))
     (fun m => Or.inr ((h.mem_unionSet _ _).2 ⟨t,m,nt⟩)))
 
-/-- The coloring c(A,B) = max({0} ∪ F(A,B)) from the splitting claim of §2.
-An inclusion of natural ordinals expresses ≤ and their union expresses max. -/
+/-- The coloring c(A,B) = max({0} ∪ F(A,B)) in the splitting claim of
+§2. For natural ordinals, inclusion gives ≤ and union gives max. -/
 theorem discrepancy_coloring {D : M} (F : M → M → M)
     (cF : h.ClassMap (fun p => F (h.first p) (h.second p)))
     (finite : ∀ A, r A D → ∀ B, r B D → ∃ n, N.HasSize (F A B) n)

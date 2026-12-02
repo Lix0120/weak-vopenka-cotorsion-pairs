@@ -100,7 +100,7 @@ theorem inclusion_injective (N : NaturalNumbers h) {I S : M} (sub : SubsetOf r S
   obtain ⟨d,c⟩ := h.opair_inj e
   exact congrArg₂ h.opair d (h.opair_inj c).2
 
-/-- Equation εᵦ ιᵦ = uᵦ of §2. -/
+/-- In §2, εᵦ ιᵦ = uᵦ. -/
 theorem augmentation_inclusion (N : NaturalNumbers h) {I S : M} (sub : SubsetOf r S (objects h I))
     (T : ReverseGraphSystem h) {i : M} (oi : OrdinalIn r i) :
     h.compose ((inclusion T I oi).moduleMap N S) ((augmentation (stage T I oi)).moduleMap N S) =

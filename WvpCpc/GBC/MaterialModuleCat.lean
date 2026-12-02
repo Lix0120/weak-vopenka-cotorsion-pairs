@@ -9,8 +9,8 @@ open CategoryTheory InternalModule InternalModule.CoherentEnd
 universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes}
 
-/-- The category of material right R-modules. The morphisms are the elements of
-the set Hom(X,Y) in the model. -/
+/-- The category of right R-modules in the model,
+with arrows given by the elements of Hom(X,Y). -/
 structure MaterialModuleCat (h : Model r classes) (R : RingFields M) where
   fields : Fields M
   module : RightModule h R fields

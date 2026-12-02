@@ -12,7 +12,7 @@ def structuresOnSubsets (X : M) := h.product (h.powerSet X) (h.functions L.symbo
 theorem structuresOnSubsets_class : h.ClassMap L.structuresOnSubsets :=
   h.classMap_product power_class (ModelOps.classMap_functions h (h.classMap_const _) (N.words_class.comp h power_class))
 
-/-- Transport each relation along the injection on vertices. -/
+/-- The structure on the image of the vertex injection. -/
 theorem structure_on_subset {Y X f : M} (sY : L.Structure Y) (inj : Injection h (h.first Y) X f) :
     ∃ K, r K (L.structuresOnSubsets X) ∧ L.Structure K ∧ L.Hom Y K f ∧ ∃ g, L.Hom K Y g ∧
       (∀ x, r x (h.first Y) → h.value g (h.value f x)=x) ∧ ∀ y, r y (h.first K) → h.value f (h.value g y)=y := by

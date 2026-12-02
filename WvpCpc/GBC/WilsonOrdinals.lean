@@ -142,7 +142,7 @@ theorem closurePoint_map {f : M → M} (hf : h.ClassMap f) (fo : ∀ a, OrdinalI
     exact ⟨δ,(rel a δ).2 H⟩
   exact ⟨b,bc,val⟩
 
-/-- The reindexing of Wilson's diagram by a strictly increasing class of closure points. -/
+/-- Wilson's diagram on a strictly increasing class of closure points. -/
 theorem closure_stages {f : M → M} (hf : h.ClassMap f) (fo : ∀ a, OrdinalIn r a → OrdinalIn r (f a)) :
     ∃ s : M → M, h.ClassMap s ∧ (∀ a, OrdinalIn r a → OrdinalIn r (s a)) ∧
       (∀ a, OrdinalIn r a → ∀ i, r i a → r (s i) (s a)) ∧ ∀ a, OrdinalIn r a → ∀ i, r i (s a) → r (f i) (s a) := by

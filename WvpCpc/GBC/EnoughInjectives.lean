@@ -49,7 +49,7 @@ theorem maximal_essential_extension (ring : RingAxioms h R) (hX : RightModule h 
   by_contra e
   exact maxi _ ((mem _).2 ⟨T,rfl,bt⟩) ((rel _ _).2 (by simpa only [Y,readFields_code] using And.intro inc e))
 
-/-- Every right module over an internal unital ring embeds in an injective right module in the same GBC model. -/
+/-- In every GBC model, each right module over a unital ring embeds in an injective right module. -/
 theorem exists_injective_extension (h : Model r classes) (R : RingFields M) (ring : RingAxioms h R)
     (X : Fields M) (hX : RightModule h R X) :
     ∃ I : Fields M, ∃ f : M, RightModule h R I ∧ Linear h (R 0) X I f ∧
@@ -65,7 +65,7 @@ theorem exists_injective_extension (h : Model r classes) (R : RingFields M) (rin
     obtain ⟨T,bt,inc,ne⟩ := ex.larger ring hX hY lin mono ess ⟨y,hy,proper⟩
     exact ne (maxi T bt inc)
 
-/-- Salce's lemma over every unital ring in every GBC model. -/
+/-- Salce's lemma for right modules over unital rings in every GBC model. -/
 theorem complete_of_special_precovers {C : Fin 2 → Set M} (ring : RingAxioms h R) (pair : IsPair h C R)
     (pre : ∀ X : Fields M, RightModule h R X → SpecialPrecover h C R X) :
     evaluate h C AlgebraFormula.complete (ringList R) (R 0) := by

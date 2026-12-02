@@ -47,7 +47,7 @@ theorem hom_augmentation_kernel_terminal_zero (F : Presheaf h) (sub : SubsetOf r
   change coeff k (V.B.op g w) (terminalKey mo) = _ at ev
   rwa [target,coeff_zero,eq_comm] at ev
 
-/-- The empty graph has a representative O in the skeleton with no vertices. -/
+/-- A representative O of the empty graph in the skeleton. -/
 theorem exists_empty_object
     (reps : ∀ G, IsGraph r G → (∃ f, Injection h (h.first G) I f) → ∃! C, r C S ∧ Isomorphic h G C) :
     ∃ O, r O S ∧ h.first O=h.emptySet := by
@@ -69,7 +69,7 @@ theorem unique_empty_injection {O C : M} (go : IsGraph r O) (gc : IsGraph r C) (
     ff,fun x hx => (none x hx).elim⟩,fun a ma => ?_⟩
   exact h.function_ext ((mem_graphInjections h).1 ma).2.func ff (fun x hx => (none x hx).elim)
 
-/-- In Corollary A.1 every homomorphism J → k is zero. -/
+/-- Hom(J,k̲) = 0 in Corollary A.1. -/
 theorem representable_hom_zero (sub : SubsetOf r S (objects h I))
     (reps : ∀ G, IsGraph r G → (∃ f, Injection h (h.first G) I f) → ∃! C, r C S ∧ Isomorphic h G C)
     {H : M} (gH : IsGraph r H) {f : M}

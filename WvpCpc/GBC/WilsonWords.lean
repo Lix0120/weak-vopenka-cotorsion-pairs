@@ -7,7 +7,7 @@ universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} (h : Model r classes)
 noncomputable section
 
-/-- The internal natural numbers, including every natural number of the model. -/
+/-- The natural numbers of the model. -/
 structure NaturalNumbers where
   set : M
   ordinal : OrdinalIn r set

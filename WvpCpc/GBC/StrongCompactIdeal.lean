@@ -7,7 +7,7 @@ universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes}
 noncomputable section
 
-/-- The dual of the countably complete fine ultrafilter gives the ideal of Proposition B.1(i). -/
+/-- The ideal dual to the countably complete fine ultrafilter in Proposition B.1(i). -/
 theorem fineIdeal_of_compact (N : NaturalNumbers h) {κ : M} (ok : OrdinalIn r κ) (inf : SubsetOf r N.set κ)
     (sc : OmegaOneStronglyCompactSucc N κ) (X : M) :
     ∃ I : FineIdeal N κ X, I.forcing.SquareCC κ := by

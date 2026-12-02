@@ -7,7 +7,7 @@ universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes}
 noncomputable section
 
-/-- The cyclic generator δ_{H₀} of k over Rκ. -/
+/-- The cyclic generator δ_{H₀} of k̲ over Rκ. -/
 theorem terminal_cyclic (N : NaturalNumbers h) {I S : M} (sub : SubsetOf r S (objects h I))
     (base : r (completeGraph h I) S) :
     let X := (linearization N (terminal h) I S).fields

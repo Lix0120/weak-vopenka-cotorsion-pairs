@@ -8,7 +8,7 @@ variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model 
 variable (N : NaturalNumbers h)
 noncomputable section
 
-/-- An uncountable material set contains a copy of ω₁. -/
+/-- An uncountable set in the model contains a copy of ω₁ in the model. -/
 theorem omegaOne_injection_of_uncountable {Y : M} (big : ¬CardLE h Y N.set) : CardLE h N.omegaOne Y := by
   let C := {p | r (h.second p) Y ∧ ¬r (h.second p) (h.range (h.first p))}
   have cc : C ∈ classes := h.class_conj (h.classMap_second.membership h (h.classMap_const Y))

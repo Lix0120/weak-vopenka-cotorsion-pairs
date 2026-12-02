@@ -46,8 +46,8 @@ private theorem next (s : State T) (e : D) :
   obtain ⟨b,hb,he⟩ := P.exists_point_of_mem_support h delta _ (eqn.symm ▸ s.member)
   exact ⟨⟨d,x',y',wx,wy,b,hb⟩,h,le_sup_right,he⟩
 
-/-- The two plays against player II yield a name for a coherent family of nonbase
-elements in the collapse of the ground vertex set. -/
+/-- The two plays against player II give a name for a coherent family of nonbase elements in the
+collapse of the ground vertex set. -/
 theorem section_or_collapse (upper : ∀ s : Set D, #s ≤ ℵ₁ → ∃ d, ∀ j ∈ s, j ≤ d)
     {V : Type u} (request : V → D) : Nonempty T.system.Sections ∨ Nonempty (P.CollapseThread request) := by
   classical

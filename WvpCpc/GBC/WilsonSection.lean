@@ -34,8 +34,8 @@ variable {G : Set M} {c : Choices h C R} {hc : C 0 ∈ classes} {X₀ : Fields M
 variable (T : IsRecursion c hc X₀ G)
 include T
 
-/-- The calculation at the critical point. The class map on the κ-th stage has its values
-in the image module. Projection at κ+1 gives the internal linear section. -/
+/-- At the critical point κ, the class map at stage κ has values in the
+image module. Projection at κ+1 gives the linear section in the model. -/
 theorem section_of_projection (hX : RightModule h R X₀) {κ : M} (oκ : OrdinalIn r κ)
     (ne : κ ≠ h.emptySet) (lim : h.successor (h.unionSet κ) ≠ κ)
     (Y : Fields M) (j : M → M) (cj : h.ClassMap j) (q : M)

@@ -50,7 +50,7 @@ theorem ClassMap.apply {f g : M → M} (hf : h.ClassMap f) (hg : h.ClassMap g) :
 theorem classMap_id : h.ClassMap id := h.classMap_of_elementary (Elementary.eq (k:=0) (n:=2) 0 1) Fin.elim0 (fun i => Fin.elim0 i) Fin.elim0 (fun _ _ => Iff.rfl)
 theorem classMap_const (c : M) : h.ClassMap (fun _ => c) := h.classMap_of_elementary (Elementary.eq (k:=0) (n:=3) 0 2) Fin.elim0 (fun i => Fin.elim0 i) ![c] (fun _ _ => Iff.rfl)
 
-/-- A class map on a set has a set range and its graph has the same values on that set. -/
+/-- The range and graph of a class map on a set. -/
 theorem ClassMap.onSet {f : M → M} (hf : h.ClassMap f) (a : M) :
     ∃ b t, IsFunction r a b t ∧ (∀ x, r x a → h.value t x = f x) ∧ ∀ y, r y b ↔ ∃ x, r x a ∧ y = f x := by
   obtain ⟨b,hb⟩ := h.replacement (h.classGraph f) hf a (fun x _ => by simp only [h.rel_classGraph]; exact ⟨_,rfl,fun _ e => e⟩)

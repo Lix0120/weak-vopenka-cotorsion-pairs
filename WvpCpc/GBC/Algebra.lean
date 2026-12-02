@@ -31,7 +31,7 @@ def binary (P : SetPresentation X A) (Q : SetPresentation Y B) (T : SetPresentat
 
 end SetPresentation
 
-/-- The additive group axioms with quantifiers over elements of the material carrier. -/
+/-- The additive group axioms on the carrier in the model. -/
 structure AdditiveAxioms (v z a : ZFSet.{u}) : Prop where
   zero_mem : z ∈ v
   add_func : ZFSet.IsFunc v (ZFSet.funs v v) a
@@ -74,7 +74,7 @@ def group : AddCommGroup (Members v) := by
 
 end AdditiveAxioms
 
-/-- A ring signature over a material carrier. Multiplication has its usual order. -/
+/-- The carrier and operations of a ring in the model. -/
 structure RingCode where
   carrier : ZFSet.{u}
   zero : ZFSet.{u}

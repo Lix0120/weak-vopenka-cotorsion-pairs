@@ -62,7 +62,7 @@ private theorem carrier_sub {I S : M} : SubsetOf r (injectiveCarrier h I S) (Bas
   · exact (Basis.mem_monoid h).2 (Or.inr (Or.inl rfl))
   · exact (Basis.mem_monoid h).2 (Or.inr (Or.inr ⟨t,((mem_injectiveArrows h).1 ht).1,rfl⟩))
 
-/-- The arrows of the category in §2, with a zero and a unit; ba is b ∘ a when defined. -/
+/-- The arrows of the category in §2 with a zero and a unit. For composable arrows, ba = b ∘ a. -/
 def injectiveMonoid (I S : M) : MaterialMonoidWithZero h where
   carrier := injectiveCarrier h I S
   basis := injectiveBasis h I S

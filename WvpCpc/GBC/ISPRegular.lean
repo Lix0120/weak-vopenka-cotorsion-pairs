@@ -19,7 +19,7 @@ theorem hartogs_regular (N : NaturalNumbers h) {κ θ : M} (ok : OrdinalIn r κ)
   obtain ⟨i,mi,zi⟩ := cof z mz
   exact (h.mem_unionSet _ _).2 ⟨_,(h.mem_classImage cF _ _).2 ⟨i,mi,rfl⟩,zi⟩
 
-/-- There are arbitrarily large regular cardinals above the cardinality of a given set. -/
+/-- There are arbitrarily large regular cardinals above |X| for every set X. -/
 theorem regular_above (N : NaturalNumbers h) (X μ : M) (om : OrdinalIn r μ) :
     ∃ θ, OrdinalIn r θ ∧ r μ θ ∧ r N.set θ ∧ (∀ i, r i θ → ¬CardLE h θ i) ∧ MaterialIneffable.Regular h θ ∧
       ∃ k, r k θ ∧ CardLE h X k := by

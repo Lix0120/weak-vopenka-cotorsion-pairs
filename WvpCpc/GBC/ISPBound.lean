@@ -19,7 +19,7 @@ private theorem cnt (N : NaturalNumbers h) (b : M) : CardLE h (countablePart N b
   · simp only [countablePart,if_neg e]
     exact CardLE.of_subset fun x mx => (h.not_mem_empty x mx).elim
 
-/-- ISP yields a guessing model with the closure properties for the coloring. -/
+/-- Under ISP there is a guessing model closed under the operations for the coloring. -/
 theorem model_of_isp (N : NaturalNumbers h) {μ D : M} (om : OrdinalIn r μ) (inf : r N.set μ)
     (isp : ISP N μ)
     (ub : ∀ b, SubsetOf r b D → CardLE h b N.set → ∃ e, r e D ∧ ∀ x, r x b → SubsetOf r x e) (c : M) :

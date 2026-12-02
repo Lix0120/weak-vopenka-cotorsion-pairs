@@ -68,7 +68,7 @@ theorem exists_representative {κ : Cardinal.{u}} (X : DirectedGraph.{u}) (h : #
 open Opposite Order
 variable (H : (Ordinal.{u})ᵒᵖ ⥤ DirectedGraph.{u}) [H.Full]
 
-/-- Below any fixed cardinal there is only a set of indices of the ordinal graph diagram. -/
+/-- For every κ, the indices of graphs with at most κ vertices are bounded in the ordinals. -/
 theorem bounded_small_indices (κ : Cardinal.{u}) :
     BddAbove {i : Ordinal.{u} | #(H.obj (op i)).Vertex ≤ κ} := by
   let I := {i : Ordinal.{u} // #(H.obj (op i)).Vertex ≤ κ}

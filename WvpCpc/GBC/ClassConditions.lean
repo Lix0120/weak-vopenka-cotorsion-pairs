@@ -69,7 +69,7 @@ theorem classMap_classValue {G : Set M} (hG : G ∈ classes)
   · simp only [e,not_false_eq_true,true_and,classValue,dif_neg e]
     exact ⟨fun hy => hy.elim (fun ht => (e ⟨_,ht⟩).elim) id,Or.inr⟩
 
-/-- Global choice gives a total class map selecting a value from each nonempty internal class fiber. -/
+/-- By global choice, one class function gives a value in each nonempty class fiber. -/
 theorem choiceMap {F : Set M} (hF : F ∈ classes) : ∃ f : M → M, h.ClassMap f ∧ ∀ x, (∃ y, Rel r F x y) → Rel r F x (f x) := by
   obtain ⟨G,hG,sub,sel⟩ := h.class_uniformization hF
   have lift {x y : M} (e : Rel r G x y) : Rel r F x y := by

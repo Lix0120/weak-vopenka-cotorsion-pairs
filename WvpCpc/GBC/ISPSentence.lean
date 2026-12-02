@@ -96,7 +96,7 @@ def ispFormula : Elementary 0 2 := ISPSyntax.isp.compile fun n => .var (if n=0 t
 theorem realize_ispFormula (N : NaturalNumbers h) (μ : M) : ispFormula.realize r Fin.elim0 ![N.set,μ] ↔ ISP N μ :=
   (SetFormula.realize_compile h _ _ _ _).trans (ISPSyntax.isp_iff h _ N rfl)
 
-/-- There is a regular μ with ℵ₂ ≤ μ ≤ |κ|⁺ satisfying ISP(μ). The parameters are ω and κ. -/
+/-- For parameters ω and κ, some regular μ satisfies ℵ₂ ≤ μ ≤ |κ|⁺ and ISP(μ). -/
 def someISPFormula : Elementary 0 2 := ISPSyntax.someISP.compile fun n => .var (if n=0 then 0 else 1)
 
 theorem realize_someISPFormula (N : NaturalNumbers h) (κ : M) :

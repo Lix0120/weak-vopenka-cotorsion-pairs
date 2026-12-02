@@ -23,7 +23,7 @@ theorem power_mono {X Y : M} (le : CardLE h X Y) : CardLE h (h.powerSet X) (h.po
       exact fi.inj _ ((h.mem_powerSet _ _).1 mb _ my) _ ((h.mem_powerSet _ _).1 ma _ mx) same ▸ my
     exact h.extensional _ _ (fun x => ⟨sub mA mB e x,sub mB mA e.symm x⟩)
 
-/-- A function with values in P(Z) is a subset of X × Z. -/
+/-- If |Y| ≤ |P(Z)|, then |Yˣ| ≤ |P(X × Z)|. -/
 theorem functions_power {X Y Z : M} (le : CardLE h Y (h.powerSet Z)) :
     CardLE h (h.functions X Y) (h.powerSet (h.product X Z)) := by
   obtain ⟨i,fi⟩ := le

@@ -16,7 +16,7 @@ theorem OrdLE.trans {i j k : M} (ij : OrdLE r i j) (jk : OrdLE r j k) (ok : Ordi
 namespace InternalModule
 variable {R : RingFields M} {η : M}
 
-/-- The internal module data of a continuous cofiltration indexed by the ordinals at most η. -/
+/-- A continuous cofiltration of modules in the model, indexed by the ordinals ≤ η. -/
 structure Cofiltration (h : Model r classes) (R : RingFields M) (η : M) where
   ordinal : OrdinalIn r η
   K : M → Fields M

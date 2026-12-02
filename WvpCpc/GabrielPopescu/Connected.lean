@@ -13,20 +13,17 @@ import Mathlib.CategoryTheory.Limits.Shapes.Pullback.CommSq
 import WvpCpc.GabrielPopescu.Pullbacks
 
 /-!
-# Pulling back connected colimits
+# Pullbacks of connected colimits
 
-If `c` is a cocone over a functor `J ⥤ C` and `f : X ⟶ c.pt`, then for every `j : J` we can take
-the pullback of `c.ι.app j` and `f`. This gives a new cocone with cone point `X`. We show that if
-`c` is a colimit cocone, then this is again a colimit cocone as long as `J` is connected and `C`
-has exact colimits of shape `J`.
+Let `J` be connected, let `C` have pullbacks and exact colimits of shape `J`, and let
+`c` be a colimit cocone on `F : J ⥤ C`. For `f : X ⟶ c.pt`, the pullbacks of
+`c.ι.app j` along `f` give a colimit cocone with vertex `X`.
+Thus, the pullback legs are jointly epimorphic. For `g h : c.pt ⟶ Y`, equality of
+`f ≫ g` and `f ≫ h` on each leg gives `f ≫ g = f ≫ h`.
 
-From this we deduce a `hom_ext` principle for morphisms factoring through a colimit. Usually, we
-only get `hom_ext` for morphisms *from* a colimit, so this is something a bit special.
-
-The connectedness assumption on `J` is necessary: take `C` to be the category of abelian groups,
-let `f : ℤ → ℤ ⊕ ℤ` be the diagonal map, and let `g := 𝟙 (ℤ ⊕ ℤ)`. Then the hypotheses of
-`IsColimit.pullback_zero_ext` are satisfied, but `f ≫ g` is not zero.
-
+For a discrete diagram of two copies of `ℤ`, let `f : ℤ ⟶ ℤ ⊕ ℤ` be the diagonal
+and let `g = 𝟙 (ℤ ⊕ ℤ)`. Both pullbacks along the summand inclusions are zero,
+and `f ≫ g ≠ 0`.
 -/
 
 universe w' w v u
@@ -40,9 +37,8 @@ noncomputable section
 section
 variable [HasColimitsOfShape J C]
 
-/-- If `J` is connected, `F : J ⥤ C` and `C` is a cocone on `F`, then to check that `c` is a
-colimit it is sufficient to check that `colimMap c.ι` is an isomorphism. The converse is also
-true, see `Cocone.isColimit_iff_isIso_colimMap_ι`. -/
+/-- Let `c` be a cocone on `F : J ⥤ C`, with `J` connected. If `colimMap c.ι` is an isomorphism, `c`
+is a colimit cocone. The converse is `IsColimit.isIso_colimMap_ι`. -/
 def Cocone.isColimitOfIsIsoColimMapι {F : J ⥤ C}  (c : Cocone F)
     [IsIso (colimMap c.ι)] : IsColimit c :=
   IsColimit.ofIsoColimit (colimit.isColimit _) (Cocones.ext (asIso (colimMap c.ι) ≪≫
@@ -61,11 +57,9 @@ theorem IsColimit.isIso_colimMap_ι {F : J ⥤ C}  {c : Cocone F} (hc : IsColimi
 
 end
 
-/--
-If `c` is a cocone over a functor `J ⥤ C` and `f : X ⟶ c.pt`, then for every `j : J` we can take
-the pullback of `c.ι.app j` and `f`. This gives a new cocone with cone point `X`, and this cocone
-is again a colimit cocone as long as `J` is connected and `C` has exact colimits of shape `J`.
--/
+/-- Let `J` be connected and suppose `C` has exact colimits of shape `J`. For a colimit cocone `c`
+and `f : X ⟶ c.pt`, the pullbacks of the legs of `c` along `f` give a colimit cocone with vertex
+`X`. -/
 noncomputable def IsColimit.pullbackOfHasExactColimitsOfShape [HasPullbacks C]
     [HasColimitsOfShape J C] [HasExactColimitsOfShape J C] {F : J ⥤ C} {c : Cocone F}
     (hc : IsColimit c) {X : C} (f : X ⟶ c.pt) :
@@ -79,8 +73,8 @@ noncomputable def IsColimit.pullbackOfHasExactColimitsOfShape [HasPullbacks C]
   rw [← hpull.isoPullback_hom_snd]
   infer_instance
 
-/-- Detecting equality of morphisms factoring through a connected colimit by pulling back along
-the inclusions of the colimit. -/
+/-- Equality of composites through a connected colimit is given by equality on the pullbacks along
+its inclusions. -/
 theorem IsColimit.pullback_hom_ext [HasPullbacks C] [HasColimitsOfShape J C]
     [HasExactColimitsOfShape J C] {F : J ⥤ C} {c : Cocone F} (hc : IsColimit c) {X Y : C}
     {f : X ⟶ c.pt} {g h : c.pt ⟶ Y}
@@ -90,8 +84,7 @@ theorem IsColimit.pullback_hom_ext [HasPullbacks C] [HasColimitsOfShape J C]
   rw [← cancel_epi (pullbackObjIso _ _ _).inv]
   simpa using hf j
 
-/-- Detecting vanishing of a morphism factoring through a connected colimit by pulling back along
-the inclusions of the colimit. -/
+/-- A composite through a connected colimit is zero if its pullbacks along the inclusions are zero. -/
 theorem IsColimit.pullback_zero_ext [HasZeroMorphisms C] [HasPullbacks C] [HasColimitsOfShape J C]
     [HasExactColimitsOfShape J C] {F : J ⥤ C} {c : Cocone F} (hc : IsColimit c) {X Y : C}
     {f : X ⟶ c.pt} {g : c.pt ⟶ Y} (hf : ∀ j, pullback.snd (c.ι.app j) f ≫ f ≫ g = 0) :

@@ -49,8 +49,8 @@ theorem hom_scale (C : Closed N (I:=I) S) (D : Closed N (I:=J) T) (F : Hom N I S
   rw [h.restrictBin_value _ a.2 hx,h.restrictBin_value _ a.2 (show r (h.value f x.1) T from h.value_mem F.func hx),vectorFields_smul N a x] at e
   exact Subtype.ext (e.trans (vectorFields_smul N a (applyHom N D F hx)))
 
-/-- An internal integer-linear map out of a 2-saturated submodule preserves every
-two-term 2-adic linear combination which is in its domain. -/
+/-- An internal ℤ-linear map on a 2-saturated submodule preserves
+each two-term 2-adic linear combination in its domain. -/
 theorem hom_scale_add (C : Closed N (I:=I) S) (D : Closed N (I:=J) T)
     (F : Hom N I (saturation N I S) J T f) (a b : Pad N) {x y z : Vector N I}
     (hx : r x.1 (saturation N I S)) (hy : r y.1 (saturation N I S)) (hz : r z.1 (saturation N I S))

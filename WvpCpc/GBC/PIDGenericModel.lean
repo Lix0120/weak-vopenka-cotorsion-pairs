@@ -30,7 +30,7 @@ theorem union (X : g.Extension) : ∃ s, ∀ y, g.member y s ↔ ∃ z, g.member
     exact ⟨v,(h.mem_unionSet _ _).2 ⟨_,(h.mem_classImage h.classMap_domain _ _).2 ⟨b,mb,rfl⟩,h.mem_domain.2 ⟨_,h.graphEntry_iff.2 vb⟩⟩,
       rfl,t,tg,b,mb,P.forcesMem_of_entry ba (g.typed qg) (g.typed tg) tq,P.forcesMem_of_entry vb (g.typed sg) (g.typed tg) ts⟩
 
-/-- A set-forcing generic extension of a material GBC model satisfies GBC. -/
+/-- A set-generic extension of a GBC model is a GBC model. -/
 theorem extension_model : Model g.member g.extensionClasses := by
   obtain ⟨L⟩ := globalOrder_exists h
   obtain ⟨N⟩ := naturalNumbers_exist h

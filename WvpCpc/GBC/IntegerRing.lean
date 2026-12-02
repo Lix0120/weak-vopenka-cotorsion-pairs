@@ -62,7 +62,7 @@ theorem mul_function : IsFunction r (carrier N) (h.functions (carrier N) (carrie
 def zero := ofPair N (0,0)
 def one := ofPair N (1,0)
 
-/-- The internal integer ring, with the usual operations on formal differences. -/
+/-- The internal ring ℤ of formal differences. -/
 def fields : RingFields M := ![carrier N,zero N,one N,add N,mul N]
 
 theorem axioms : RingAxioms h (fields N) := by

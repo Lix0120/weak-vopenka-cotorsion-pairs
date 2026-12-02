@@ -7,7 +7,7 @@ variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model 
 variable {N : NaturalNumbers h} (L : RelationalLanguage N)
 noncomputable section
 
-/-- A witness to failure of generic weak Vopěnka, for one material relational language. -/
+/-- A witness to failure of gWVP for one relational language in the model. -/
 structure GenericReverseSystem where
   obj : M → M
   arrow : M → M
@@ -18,7 +18,7 @@ structure GenericReverseSystem where
   names : ∀ i, OrdinalIn r i → ∀ j, OrdinalIn r j → ∀ (P : ForcingOrder h) d, L.HomName P (obj j) (obj i) d →
     (r i j ∨ i=j) ∧ ∀ p x y, Decides (h := h) d p x y → y = h.value (arrow (h.opair i j)) x
 
-/-- Generic weak Vopěnka for all set-sized finitary relational languages of the model. -/
+/-- gWVP for every set-sized finitary relational language of the model. -/
 def GenericWVP (N : NaturalNumbers h) := ∀ L : RelationalLanguage N, IsEmpty L.GenericReverseSystem
 
 namespace GenericReverseSystem

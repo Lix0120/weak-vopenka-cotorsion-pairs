@@ -59,7 +59,7 @@ theorem section_iff_fiberFamily :
     exact ⟨f,lf,fun x hx => (h.compose_value lf.func hx).symm.trans ((congrArg (fun u => h.value u x) same).trans (h.identity_value hx))⟩
 
 include sub mE seq in
-/-- By (1), the section given by a compatible family is unique. -/
+/-- By (1), each compatible family gives a unique section. -/
 theorem unique_section_iff_fiberFamily (mK : RightModule h (R (I:=I) (S:=S) N).fields K)
     (zero : ∀ t, Linear h ((R (I:=I) (S:=S) N).fields 0) (L (I:=I) (S:=S) gH N).fields K t →
       ∀ x, r x ((L (I:=I) (S:=S) gH N).fields 0) → h.value t x=K 1) :

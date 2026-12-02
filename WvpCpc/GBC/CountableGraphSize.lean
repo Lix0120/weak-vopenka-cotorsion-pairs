@@ -118,7 +118,7 @@ theorem arrows_realCode : N.RealCode (arrows h N.set) :=
   ((objects_realCode N).product N ((objects_realCode N).product N N.realCode_power_square)).sub N
     (arrows_subset h N.set)
 
-/-- The set of arrows in the category of coded countable graphs has cardinal at most the continuum in the model. -/
+/-- In the model, the set of arrows between coded countable graphs has cardinality at most the continuum. -/
 theorem arrows_le_continuum : ∃ f, Injection h (arrows h N.set) (h.powerSet N.set) f :=
   (arrows_realCode N).injection N
 

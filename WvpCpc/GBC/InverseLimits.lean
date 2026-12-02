@@ -16,7 +16,7 @@ theorem mem_familyUnion {U i x : M} (hx : r x (h.value U i)) : r x (h.familyUnio
   exact (h.mem_unionSet _ _).2 ⟨b,(h.mem_unionSet _ _).2 ⟨h.upair i b,(h.mem_unionSet _ _).2
     ⟨h.opair i b,h.graphEntry_iff.1 hb,h.mem_upair.2 (Or.inr rfl)⟩,h.mem_upair.2 (Or.inr rfl)⟩,hx'⟩
 
-/-- The maps indexed by (i,j) have source U(j) and target U(i). -/
+/-- The map at (i,j) is from U(j) to U(i). -/
 def Compatible (I U E P t : M) : Prop :=
   (∀ i, r i I → r (h.value t i) (h.value U i)) ∧
   ∀ i, r i I → ∀ j, r j I → r (h.opair i j) E →

@@ -19,7 +19,7 @@ theorem realCode : N.RealCode (completion N) := by
     obtain ⟨x,rfl⟩ := represents N hz
     exact ⟨_,x.2,h.quotientMap_value x.2⟩)
 
-/-- The model has injections in both directions between the 2-adic integers and its continuum. -/
+/-- In the model, there are injections in both directions between the 2-adic integers and the continuum. -/
 theorem cardinal_continuum : (∃ f, Injection h (h.powerSet N.set) (completion N) f) ∧
     ∃ g, Injection h (completion N) (h.powerSet N.set) g := ⟨continuum_le N,(realCode N).injection N⟩
 

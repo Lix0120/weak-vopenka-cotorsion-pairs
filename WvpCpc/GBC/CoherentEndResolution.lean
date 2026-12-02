@@ -8,7 +8,7 @@ variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model 
 noncomputable section
 variable {R : RingFields M} {G J X Y : Fields M}
 
-/-- The resolution of Φ(k) in Appendix A. -/
+/-- The resolution of Φ(k̲) in Corollary A.1. -/
 theorem resolution_of_summand (N : NaturalNumbers h) (ring : RingAxioms h R) (mJ : RightModule h R J)
     (mX : RightModule h R X) (mY : RightModule h R Y) (P : Product (h:=h) R (rightRegular h R) J)
     {j p a b : M} (E : ExactSequence h (R 0) J X Y j p)

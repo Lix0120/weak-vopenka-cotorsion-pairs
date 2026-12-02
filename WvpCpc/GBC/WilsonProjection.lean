@@ -112,7 +112,7 @@ theorem section_of_local_embedding (hX : RightModule h R X₀) {V W j κ D : M} 
   exact T.section_of_projection hX ok ne lim _ (h.value j) ((h.classMap_const j).apply h h.classMap_id) _ lin mem add smul lower
 
 include T in
-/-- WVP gives a section at a successor stage of the inverse system. -/
+/-- Under WVP, a successor bonding map of the inverse system has a section. -/
 theorem exists_section_of_modelWVP (hw : ModelWVP r classes) (hX : RightModule h R X₀) :
     ∃ κ, OrdinalIn r κ ∧ HasSection h C R (towerObject h G (h.successor κ)) (towerObject h G κ) (towerMap h G κ (h.successor κ)) := by
   obtain ⟨K,V,W,j,κ,δ,J,ok,ne,lim,jump,fi,od,_,closed,dV,histD,sub,fs,fixed⟩ := T.embedding_at_critical_point hw hX

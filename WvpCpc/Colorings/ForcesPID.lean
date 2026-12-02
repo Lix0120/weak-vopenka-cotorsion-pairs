@@ -84,7 +84,7 @@ theorem proposition_B_1_ii_pid (κ : Cardinal.{u}) (hk : ℵ₁ ≤ κ) {P : Typ
   obtain ⟨n,H,hH,hn⟩ := c.bounded_of_forced_pid hb (hp _ _) unc (square_regularOpen cc) Fact.out (smallSets_upper Fact.out)
   exact ⟨H,hH,n,hn⟩
 
-/-- If a set forcing forces PID below a condition, CPC is equivalent to WVP. -/
+/-- If a condition in a set forcing forces PID, then CPC ↔ WVP. -/
 theorem wvp_iff_cpc_of_forced_pid {P : Type u} [Preorder P] {b : RegularOpen P}
     (hb : b ≠ ⊥) (hp : PIDAt b) : WeakVopenka.{u} ↔ CPC.{u,u} := by
   obtain ⟨κ,hκ,_,cc,unc⟩ := exists_forcing_cardinal P 0

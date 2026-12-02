@@ -9,7 +9,7 @@ variable (N : NaturalNumbers h)
 noncomputable section
 open scoped Classical
 
-/-- Recursion on finite conditions, including words of nonstandard finite length. -/
+/-- Recursion on words of every finite length in the model. -/
 theorem word_fold (X start : M) {next : M → M → M}
     (cn : ∀ {a b : M → M}, h.ClassMap a → h.ClassMap b → h.ClassMap (fun p => next (a p) (b p))) :
     ∃ f : M → M, h.ClassMap f ∧ (∀ w, IsFunction r h.emptySet X w → f w=start) ∧

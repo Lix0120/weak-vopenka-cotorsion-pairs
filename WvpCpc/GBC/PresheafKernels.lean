@@ -27,7 +27,7 @@ abbrev augmentationKernel (N : NaturalNumbers h) (I S : M) (F : Presheaf h) : Fi
   kernel h (twoElementAlgebra N I S).fields (linearization N F I S).fields (linearization N (terminal h) I S).fields
     ((augmentation F).moduleMap N S)
 
-/-- The short exact sequences 0 → Kₐ → Eₐ → k → 0 in §2. -/
+/-- The short exact sequences 0 → Kₐ → Eₐ → k̲ → 0 in §2. -/
 theorem kernel_sequence (N : NaturalNumbers h) {I S : M} (sub : SubsetOf r S (objects h I))
     (T : ReverseGraphSystem h) {i : M} (oi : OrdinalIn r i) :
     let F := stage T I oi

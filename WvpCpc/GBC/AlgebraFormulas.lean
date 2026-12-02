@@ -14,7 +14,7 @@ def functionTo (a f : ℕ) (codomain : SetFormula k) : SetFormula k :=
     (allIn 20 (var a) (.ex 21 ((.mem (.pair (var 20) (var 21)) (var f) : SetFormula k).conj
       (.all 22 ((.mem (.pair (var 20) (var 22)) (var f) : SetFormula k).imp (.eq (var 22) (var 21)))))))
 
-/-- The graph in the third variable is a function from the first set to the second. -/
+/-- The third variable is the graph of a function from the first set to the second. -/
 def function : SetFormula k := functionTo 0 2 (.mem (var 22) (var 1))
 
 /-- A curried operation on the first two sets with values in the third set. -/
@@ -56,7 +56,7 @@ def additive : SetFormula k :=
   simp [additive, conjunction, forallIn, SetFormula.allIn, SetFormula.exIn, holds, SetFormula.call, bin, ModuleCode.bin, var, Expr.eval, Function.update]
   exact ⟨fun ⟨a,b,c,d,e,f⟩ => ⟨a,b,c,d,e,f⟩,fun h => ⟨h.zero_mem,h.add_func,h.assoc,h.zero_add,h.inverse,h.comm⟩⟩
 
-/-- The right module equations over a ring with its usual multiplication. -/
+/-- The equations for a right module over the given ring. -/
 def rightModule : SetFormula k :=
   let R := var 0
   let A := var 5
@@ -118,7 +118,7 @@ def shortExact : SetFormula k :=
     ⟨ρ 1,ρ 2,ρ 3,ρ 4⟩ ⟨ρ 5,ρ 6,ρ 7,ρ 8⟩ ⟨ρ 9,ρ 10,ρ 11,ρ 12⟩ (ρ 13) (ρ 14) := by
   simp [shortExact,conjunction,forallIn,ModuleCode.ShortExact, SetFormula.allIn, SetFormula.exIn, holds, SetFormula.call, bin, ModuleCode.bin, var, Expr.eval, Function.update]
 
-/-- Existence of a section of the coded homomorphism. -/
+/-- A section of the coded homomorphism. -/
 def hasSection : SetFormula k := .ex 10 ((linear.call [var 0,var 5,var 6,var 7,var 8,var 1,var 2,var 3,var 4,var 10]).conj
   (SetFormula.allIn 20 (var 5) (.eq (Expr.app (var 9) (Expr.app (var 10) (var 20))) (var 20))))
 

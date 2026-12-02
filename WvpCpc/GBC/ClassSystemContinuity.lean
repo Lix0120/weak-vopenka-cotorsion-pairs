@@ -22,7 +22,7 @@ private theorem index_lt_limit {a i : M} (oa : OrdinalIn r a) (ne : a ≠ h.empt
 namespace Stages
 variable (P : Stages T C)
 
-/-- At a nonzero limit λ the compatible families in the Pα for α < λ give exactly the elements of Pλ. -/
+/-- For a nonzero limit λ, the elements of Pλ are in bijection with the compatible families in the Pα for α < λ. -/
 theorem continuous (ring : RingAxioms h R) : P.system.Continuous := by
   intro lam ol ne lim _ s _ cs
   let y (i : M) := h.value (P.leg i i) (h.value s i)

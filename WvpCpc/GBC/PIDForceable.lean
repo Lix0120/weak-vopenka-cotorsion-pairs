@@ -68,7 +68,7 @@ private theorem cardinal_bound (P : ForcingOrder h) (N : NaturalNumbers h) :
 
 end ForcingOrder
 
-/-- If some set forcing forces PID, WVP is equivalent to CPC (Proposition B.1 and Theorem 2.1). -/
+/-- If some set forcing forces PID, then WVP ⇔ CPC by Proposition B.1 and Theorem 2.1. -/
 theorem wvp_iff_cpc_of_forceable_pid (N : NaturalNumbers h) (P : ForcingOrder h) {p : M}
     (mp : r p P.carrier) (pid : P.Forces ForcingOrder.pidAllFormula ![P.checkNames.name N.set] p) :
     SatisfiesWVP r classes ↔ SatisfiesCPC r classes := by

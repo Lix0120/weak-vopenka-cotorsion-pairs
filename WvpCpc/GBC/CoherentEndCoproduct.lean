@@ -68,7 +68,7 @@ theorem liftMap_unique (ring : RingAxioms h R) (A : RightModule h R U) (B : Righ
   exact (congrArg (h.value g) ((liftMap_inclusions N ring A mv).symm.trans (liftMap_value N D mv))).trans
     (e.symm.trans (liftMap_value N B mv).symm)
 
-/-- The coproduct of an internal family of copies of a right module. -/
+/-- The coproduct of copies of a right module indexed by a set in the model. -/
 theorem existsUnique_lift (ring : RingAxioms h R) (A : RightModule h R U) (B : RightModule h R X) {f : M}
     (ff : IsFunction r I (homsOf (h:=h) R U X) f) :
     ∃! g, Linear h (R 0) (fields N I R U) X g ∧

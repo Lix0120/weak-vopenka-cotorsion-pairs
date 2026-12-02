@@ -75,7 +75,7 @@ theorem pullback_shortExact {A B E Y : C} (j : B ⟶ E) (p : E ⟶ Y) (w : j ≫
     (inferInstanceAs (Mono j')) (inferInstanceAs (Epi (pullback.snd p a)))
   exact ⟨j', w', hS⟩
 
-/-- Pull back an extension of `Y` by `B` along `a : A ⟶ Y`. -/
+/-- If `A ⊥ B`, a pullback of an extension of `Y` by `B` along `a : A ⟶ Y` gives a lift of `a`. -/
 theorem ExtOrth.lift {A B E Y : C} (hAB : ExtOrth A B)
     (j : B ⟶ E) (p : E ⟶ Y) (w : j ≫ p = 0)
     (h : (ShortComplex.mk j p w).ShortExact) (a : A ⟶ Y) :

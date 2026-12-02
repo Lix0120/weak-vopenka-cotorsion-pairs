@@ -10,8 +10,7 @@ import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 /-!
 # Pullbacks in functor categories
 
-We prove the isomorphism `(pullback f g).obj d ≅ pullback (f.app d) (g.app d)`.
-
+`(pullback f g).obj d ≅ pullback (f.app d) (g.app d)`.
 -/
 
 universe v₁ v₂ u₁ u₂
@@ -24,7 +23,7 @@ section Pullback
 
 variable [HasPullbacks C]
 
-/-- Evaluating a pullback amounts to taking the pullback of the evaluations. -/
+/-- The pullback at `d` is isomorphic to the pullback of `f.app d` and `g.app d`. -/
 noncomputable def pullbackObjIso (f : F ⟶ H) (g : G ⟶ H) (d : D) :
     (pullback f g).obj d ≅ pullback (f.app d) (g.app d) :=
   limitObjIsoLimitCompEvaluation (cospan f g) d ≪≫ HasLimit.isoOfNatIso (diagramIsoCospan _)
@@ -55,7 +54,7 @@ section Pushout
 
 variable [HasPushouts C]
 
-/-- Evaluating a pushout amounts to taking the pushout of the evaluations. -/
+/-- The pushout at `d` is isomorphic to the pushout of `f.app d` and `g.app d`. -/
 noncomputable def pushoutObjIso (f : F ⟶ G) (g : F ⟶ H) (d : D) :
     (pushout f g).obj d ≅ pushout (f.app d) (g.app d) :=
   colimitObjIsoColimitCompEvaluation (span f g) d ≪≫ HasColimit.isoOfNatIso (diagramIsoSpan _)

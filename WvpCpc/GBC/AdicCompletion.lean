@@ -87,7 +87,7 @@ theorem setoid : h.SetoidOn (sequences N) (relation N) where
   trans x hx y hy z hz xy yz := (related N ⟨x,hx⟩ ⟨z,hz⟩).2 (fun n => by
     simpa only [sub_add_sub_cancel] using dvd_add ((related N ⟨y,hy⟩ ⟨z,hz⟩).1 yz n) ((related N ⟨x,hx⟩ ⟨y,hy⟩).1 xy n))
 
-/-- The completion of the model's integers for the powers of two. -/
+/-- The 2-adic completion of the model's integers. -/
 def completion := h.quotient (sequences N) (relation N)
 def ofSeq (x : Seq N) := h.relationClass (sequences N) (relation N) x.1
 theorem ofSeq_mem (x : Seq N) : r (ofSeq N x) (completion N) := h.mem_quotient.2 ⟨_,x.2,rfl⟩

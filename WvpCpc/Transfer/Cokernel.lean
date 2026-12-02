@@ -6,8 +6,7 @@ open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
 universe u v
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- The kernel computation for `Fj` in Lemma 4.2.
-If `a, d ≫ p` is exact and `a ≫ d = 0`, the image of `d` meets `ker p` in zero. -/
+/-- In Lemma 4.2, exactness of `a, d ≫ p` and `a ≫ d = 0` give `im d ∩ ker p = 0`. -/
 theorem mono_to_cokernel {B T Q P Y : C} (j : B ⟶ T) (p : T ⟶ Y) (a : P ⟶ Q) (d : Q ⟶ T)
     [Mono j] (wj : j ≫ p = 0) (wa : a ≫ d = 0)
     (he : (ShortComplex.mk a (d ≫ p) (by rw [← assoc, wa, zero_comp])).Exact) :

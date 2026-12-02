@@ -6,7 +6,7 @@ open Order Wilson Cardinal
 universe u
 noncomputable section
 
-/-- The transitive set obtained by taking the union of the finite power-set iterates. -/
+/-- The union of the finite power-set iterates of D. If D is transitive, the union is transitive. -/
 def powerHull (D : ZFSet.{u}) := (ZFSet.range (fun n : ℕ => ZFSet.powerset^[n] D)).sUnion
 
 theorem mem_powerHull {D x : ZFSet.{u}} : x ∈ powerHull D ↔ ∃ n : ℕ, x ∈ ZFSet.powerset^[n] D := by
@@ -81,7 +81,7 @@ theorem fixed_powerHull {D : ZFSet.{u}} (hD : J w D = D) (hb : (powerHull D).ran
   rw [J_sUnion,J_range_nat]
   exact congrArg ZFSet.sUnion (congrArg ZFSet.range (funext hi))
 
-/-- Surjectivity on a transitive set forces pointwise fixedness by foundation. -/
+/-- Suppose X is transitive, J(X) = X, and J maps X onto X. By foundation, J(x) = x for every x ∈ X. -/
 theorem fixed_of_onto {X : ZFSet.{u}} (hX : J w X = X) (ht : X.IsTransitive)
     (ho : ∀ z ∈ X, ∃ a ∈ X, J w a = z) (x : ZFSet.{u}) : x ∈ X → J w x = x := by
   induction x using ZFSet.mem_wf.induction with

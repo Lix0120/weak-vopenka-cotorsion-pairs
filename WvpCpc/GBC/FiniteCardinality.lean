@@ -102,7 +102,7 @@ theorem not_injection_of_lt {n m : M} (hn : r n N.set) (om : OrdinalIn r m) (nm 
   refine ⟨h.restrict_function (fun x hx => h.value_mem i.func (sub x hx)),fun x hx y hy eq => ?_⟩
   exact i.inj x (sub x hx) y (sub y hy) (((h.restrict_value f hx).symm.trans eq).trans (h.restrict_value f hy))
 
-/-- The set X has internal finite cardinality n. -/
+/-- In the model, |X| = n for n ∈ ω. -/
 def HasSize (X n : M) : Prop := r n N.set ∧ ∃ f, Injection h n X f ∧ Surjection h n X f
 
 end NaturalNumbers
@@ -191,7 +191,7 @@ theorem hasSize_of_injection {X n f : M} (hn : r n N.set) (i : Injection h X n f
       obtain ⟨v,jv⟩ := j.into_pred_of_omitted hy miss
       exact ih v jv
 
-/-- Every subset of the range of an internal word has an internal finite cardinal. -/
+/-- Every subset of the range of a word is finite in the model. -/
 theorem hasSize_of_subset_word {X I w : M} (hw : r w (N.words I)) (sub : SubsetOf r X (h.range w)) :
     N.HasSize X (N.finiteCard X) := by
   obtain ⟨n,hn,fw⟩ := N.mem_words.1 hw

@@ -109,7 +109,7 @@ theorem marker_padic_mem (w : Var A → ℤ_[2]) (a x : A) :
   apply Padic.le_saturation
   exact ⟨pair b a x (x*a),marker_mem b a x,funext fun i => by simp [Padic.evaluate,mul_comm]⟩
 
-/-- The relations zₐx + wₐy ∈ M on integral pairs recover y = xa. -/
+/-- For integral x and y, zₐx + wₐy ∈ M implies y = xa. -/
 theorem eq_mul_of_pair_mem (w : Var A → ℤ_[2]) (hw : AlgebraicIndependent ℤ w) (a x y : A)
     (h : (fun i => w (a,false) * ↑(b.repr x i) + w (a,true) * ↑(b.repr y i)) ∈ group b w) :
     y = x * a := by

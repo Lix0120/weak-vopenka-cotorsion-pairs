@@ -13,8 +13,8 @@ def hereditary (θ : Cardinal.{u}) : Set ZFSet.{u} :=
 def small (μ : Cardinal.{u}) (s : Set ZFSet.{u}) :=
   ∃ (I : Type u) (f : I → ZFSet.{u}), #I < μ ∧ range f = s
 
-/-- The stationary guessing-model characterization of ISP, with internal unboundedness
-as in Krueger, Corollary 1.5. Club functions take values of size less than μ. -/
+/-- The stationary guessing-model characterization of ISP, with internal unboundedness as in
+Krueger, Corollary 1.5. The values of the club functions have size less than μ. -/
 def ISP (μ : Cardinal.{u}) :=
   ∀ (θ : Cardinal.{u}), θ.IsRegular → μ ≤ θ → ∀ p ∈ hereditary θ,
     ∀ F : List ZFSet.{u} → Set ZFSet.{u},

@@ -5,7 +5,7 @@ namespace Cotorsion.GBC
 open Cardinal OneRing
 universe u
 
-/-- Corollary 1.2 in the full class model on the material universe. The conclusion holds in every class part. -/
+/-- By Corollary 1.2, WVP in the full class model gives CPC for each collection of classes in the material universe. -/
 theorem corollary_1_2 (w : ModelWVP MaterialMem (Set.univ : Set (Set ZFSet.{u})))
     (classes : Set (Set ZFSet.{u})) : ModelCPC classes :=
   modelCPC_of_cpc classes (Cotorsion.corollary_1_2 (full_modelWVP_iff.1 w))
@@ -23,7 +23,7 @@ theorem theorem_2_1 (κ : Cardinal.{u}) (hκ : ℵ₁ ≤ κ)
     ModelWVP MaterialMem (Set.univ : Set (Set ZFSet.{u})) ↔ ModelCPC (Set.univ : Set (Set ZFSet.{u})) :=
   full_modelWVP_iff.trans ((Cotorsion.theorem_2_1 κ hκ hc).1.trans full_modelCPC_iff.symm)
 
-/-- Corollary 1.2 for the two-sorted sentences in the full material model. -/
+/-- Corollary 1.2 for the two-sorted WVP and CPC sentences in the full material model. -/
 theorem satisfiesCPC_of_full_satisfiesWVP
     (w : SatisfiesWVP MaterialMem (Set.univ : Set (Set ZFSet.{u})))
     {classes : Set (Set ZFSet.{u})} (h : Model MaterialMem classes) : SatisfiesCPC MaterialMem classes :=

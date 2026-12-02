@@ -17,8 +17,8 @@ def InCarrier (U : D → B) (p : B) : Tag B D → Prop
   | .inl x => p ≤ U x
   | .inr s => SubsetAt p s U
 
-/-- A partial enumeration of a set of names. Values of a name for a subset
-may be equal on a condition without being equal on the top condition. -/
+/-- A partial enumeration of a set of names. Equality of values is equality below the given
+condition. -/
 def SmallAt (p : B) (μ : Ordinal.{u}) (A : Tag B D → B) : Prop :=
   ∃ α : Ordinal.{u}, α < μ ∧ ∃ f : α.toType → Element B (Tag B D),
     ∀ q ≤ p, q ≠ ⊥ → ∀ z, q ≤ A z → ∃ r ≤ q, r ≠ ⊥ ∧ ∃ i w, r ≤ (f i).val w ∧ EqualTag r z w
@@ -36,9 +36,9 @@ def Relation.onCarrier (Q : Relation B D) (U : D → B) : Relation B D where
   mono hp h := ⟨hp.trans h.1,hp.trans h.2.1,subset_mono hp h.2.2.1,Q.mono hp h.2.2.2⟩
   congr eq heq h := ⟨h.1,h.2.1,subset_trans heq.2 h.2.2.1,Q.congr eq heq h.2.2.2⟩
 
-/-- The Boolean-valued stationary guessing-model formulation on a set and its
-powerset. U ranges over arbitrary names for subsets of a ground index set.
-The club function and the countable language may have names as parameters. -/
+/-- The Boolean-valued stationary guessing-model formulation on a set and its powerset. Let U be a
+name for a subset of a ground index set. The club function and the countable language can have names
+as parameters. -/
 def ISPAt (b : B) (μ : Ordinal.{u}) : Prop :=
   ∀ (D : Type u) (U : D → B), ∀ (I : Type) [Countable I] (Q : I → Relation B D) (C : ClubName μ b U),
     ∀ d : D, ∀ t ≤ b, t ≤ U d → t ≠ ⊥ →

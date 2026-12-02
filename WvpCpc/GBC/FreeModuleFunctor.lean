@@ -69,7 +69,7 @@ theorem lift_spec {I f : M} {X : Fields M} (A : RightModule h (N.fields) X) (ff 
   obtain ⟨g,G⟩ := (existsUnique_lift N A ff).exists
   exact (rel _).1 ((h.choiceMap (allLifts_mem N)).choose_spec.2 _ ⟨g,(rel g).2 G⟩)
 
-/-- The homomorphism on free modules induced by an internal function I → J. -/
+/-- The map of free modules induced by an internal function I → J. -/
 def map (I J f : M) := lift N I (fields N J) (h.compose f (basisTable N J))
 
 theorem map_class {I J f : M → M} (cI : h.ClassMap I) (cJ : h.ClassMap J) (cf : h.ClassMap f) :

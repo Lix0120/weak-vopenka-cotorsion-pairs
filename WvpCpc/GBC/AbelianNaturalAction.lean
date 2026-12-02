@@ -116,7 +116,7 @@ theorem scale_mul (n m : N.Element) (x : A.Element) : A.scale N (n*m) x = A.scal
     have e : succ N k * m = m + k*m := Subtype.ext (N.succ_times k.2 m.2)
     rw [e,A.scale_plus,A.scale_succ,A.scale_add,ih]
 
-/-- The usual action of the model's natural numbers on an internal abelian group. -/
+/-- The action of the model's natural numbers on an internal abelian group. -/
 instance : Module N.Element A.Element where
   smul := A.scale N
   one_smul x := (A.scale_succ N 0 x).trans (by rw [A.scale_zero,_root_.add_zero])

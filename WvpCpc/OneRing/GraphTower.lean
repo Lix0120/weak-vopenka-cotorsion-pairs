@@ -42,7 +42,7 @@ variable (T : GraphTower κ)
 abbrev Prior (i : Ordinal.{u}) := Shrink.{u} (Set.Iio i)
 noncomputable def prior {i : Ordinal.{u}} (j : Prior i) : Set.Iio i := (equivShrink _).symm j
 
-/-- H₀ is separate, and the index i denotes a positive stage of the paper. -/
+/-- The summand for H₀ is separate from the summands at earlier positive stages. -/
 abbrev F (i : Ordinal.{u}) (X : DirectedGraph.{u}) :=
   (X ⟶ T.obj i) ⊕ (Inj X ((graphFunctor κ).obj (complete κ)) ⊕
     Σ j : Prior i, Inj X (T.obj (prior j).val))

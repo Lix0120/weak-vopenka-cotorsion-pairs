@@ -8,7 +8,7 @@ universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes}
 noncomputable section
 
-/-- Proposition B.1(i), for the material quotient by each fine ideal. -/
+/-- Proposition B.1(i) for the quotient by each fine ideal in the model. -/
 theorem proposition_B_1_i (N : NaturalNumbers h) {κ : M} (ok : OrdinalIn r κ) (inf : SubsetOf r N.set κ)
     (ideals : ∀ X, (∀ f, ¬Injection h X κ f) → ∃ I : FineIdeal N κ X, I.forcing.SquareCC κ) :
     ColoringHypothesis h N κ := by
@@ -21,7 +21,7 @@ theorem proposition_B_1_i (N : NaturalNumbers h) {κ : M} (ok : OrdinalIn r κ) 
   exact no_stronglyUnbounded_of_bounded N (I.bounded_of_fine (CardLE.of_subset inf)
     (fun _ sub size => upper_subsetsLE N ok inf sub size) (directed_subsetsLE N ok inf) cc)
 
-/-- If κ⁺ is ω₁-strongly compact, WVP is equivalent to CPC by Proposition B.1 and Theorem 2.1. -/
+/-- If κ⁺ is ω₁-strongly compact, WVP ⇔ CPC by Proposition B.1 and Theorem 2.1. -/
 theorem wvp_iff_cpc_of_stronglyCompact (N : NaturalNumbers h) {κ : M} (ok : OrdinalIn r κ) (inf : SubsetOf r N.set κ)
     (initial : ∀ b, r b κ → ∀ f, ¬Injection h κ b f) (sc : OmegaOneStronglyCompactSucc N κ) :
     SatisfiesWVP r classes ↔ SatisfiesCPC r classes := by

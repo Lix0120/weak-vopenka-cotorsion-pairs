@@ -28,7 +28,7 @@ private def variables7 (i : ℕ) := [var i,var (i+1),var (i+2),var (i+3),var (i+
 private def diagramAt (i : ℕ) : Expr ℕ :=
   .pair (var i) (.pair (var (i+1)) (.pair (var (i+2)) (.pair (var (i+3)) (.pair (var (i+4)) (.pair (var (i+5)) (var (i+6)))))))
 
-/-- The module-cone predicate. Fields are R, the diagram, the cone vertex, and its legs. -/
+/-- A module cone with parameters R, the diagram, the cone vertex, and the legs. -/
 def cone : SetFormula k :=
   let f (i : ℕ) := Expr.app (var 12) (var i)
   let D (i : ℕ) := [Expr.app (var 2) (var i),Expr.app (var 3) (var i),Expr.app (var 4) (var i),Expr.app (var 5) (var i)]
@@ -110,7 +110,7 @@ end AlgebraFormula
 namespace InternalModule.Diagram
 variable (h : Model r classes) (C : Fin 2 → Set M) (R : RingFields M)
 
-/-- A class selects one limit cone for each internal set diagram of right modules. -/
+/-- A class choice of a limit cone for each set-indexed diagram of right modules in the model. -/
 theorem limit_choice (hC : ∀ i, C i ∈ classes) (ring : RingAxioms h R) :
     ∃ G ∈ classes, G ⊆ LimitCones h C R ∧ ∀ D : Diagram M, D.WellFormed h R → ∃! t, Rel r G (D.code h) t := by
   obtain ⟨G,hG,sub,sel⟩ := h.class_uniformization (AlgebraFormula.limitCones_mem h C R hC)

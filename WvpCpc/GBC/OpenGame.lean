@@ -7,7 +7,7 @@ universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes}
 noncomputable section
 
-/-- At position x, player I chooses a move j, and player II chooses the next position from the replies. -/
+/-- At x, player I chooses j and player II chooses a reply at (x,j). -/
 structure OpenGame (h : Model r classes) where
   positions : M
   moves : M → M
@@ -63,7 +63,7 @@ private theorem loses_class {x : M → M} (cx : h.ClassMap x) : {p | G.Loses (x 
   h.exists_class (h.class_conj (h.classMap_second.preimage h h.ordinalClass_mem)
     ((h.classMap_first.comp h cx).membership h (h.classMap_second.comp h G.lost_class)))
 
-/-- The set of positions from which II can play forever. -/
+/-- The winning positions for player II in the open game. -/
 def winning := (h.separation _ (h.class_neg (G.loses_class h.classMap_id)) G.positions).choose
 private theorem mem_winning {x : M} : r x G.winning ↔ r x G.positions ∧ ¬G.Loses x :=
   (h.separation _ (h.class_neg (G.loses_class h.classMap_id)) G.positions).choose_spec x

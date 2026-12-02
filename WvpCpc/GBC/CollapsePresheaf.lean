@@ -7,8 +7,8 @@ variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model 
 variable {N : NaturalNumbers h} {L : RelationalLanguage N} (T : L.GenericReverseSystem)
 noncomputable section
 
-/-- A family in the disjoint union Hom(C,Hα) ⊔ ∐_{ξ<α} Inj(C,Hξ) over the collapse conditions.
-The index α denotes the Hom summand. -/
+/-- A family in Hom(C,Hα) ⊔ ∐_{ξ<α} Inj(C,Hξ) over the
+collapse conditions, with index α for the Hom summand. -/
 structure CollapseFamily (α β : M) where
   domain : M → M
   tag : M → M

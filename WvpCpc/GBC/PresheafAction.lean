@@ -63,7 +63,7 @@ variable (F : Presheaf h)
 private def fiber (C : M) := h.imageWith h.classMap_id C (F.obj C)
 private theorem fiber_class : h.ClassMap F.fiber := h.classMap_imageWith h.classMap_id h.classMap_id F.obj_class
 
-/-- The generators δ_z indexed by all objects and all sections z. -/
+/-- The generators δ_z for all objects C and all z ∈ F(C). -/
 def basis (S : M) := h.unionSet (h.classImage F.fiber_class S)
 
 theorem mem_basis {S x : M} : r x (F.basis S) ↔ ∃ C, r C S ∧ ∃ z, r z (F.obj C) ∧ h.opair C z = x := by

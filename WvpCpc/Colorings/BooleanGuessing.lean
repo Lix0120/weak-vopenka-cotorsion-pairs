@@ -27,8 +27,8 @@ structure Relation (B : Type v) (D : Type u) [CompleteBooleanAlgebra B] where
   mono : ∀ {p q a e x y h}, q ≤ p → holds p a e x y h → holds q a e x y h
   congr : ∀ {p a a' e x y h h'}, EqAt p a a' → EqAt p h h' → holds p a e x y h → holds p a' e x y h'
 
-/-- In the two-sorted structure with sorts D and its powerset, E and M denote
-the points and subsets in the model. Elementarity is the Tarski--Vaught criterion. -/
+/-- Let E and M be the points and subsets in the model with sorts D and its powerset. Elementarity
+is given by the Tarski–Vaught criterion. -/
 structure GuessingAt {I : Type} (Q : I → Relation B D) (p : B) (d : D) where
   E : D → B
   M : (D → B) → B

@@ -26,7 +26,7 @@ instance : SmallCategory CountableGraph where
 private def hom {X Y : CountableGraph} (f : X ⟶ Y) : X.adj →r Y.adj := f
 private def largeHom {X Y : DirectedGraph.{u}} (f : X ⟶ Y) : X.graph.Adj →r Y.graph.Adj := f
 
-/-- Change the vertex universe of a coded countable graph. -/
+/-- The inclusion of coded countable graphs into the category of directed graphs in universe u. -/
 def inclusion : CountableGraph ⥤ DirectedGraph.{u} where
   obj X := ⟨ULift.{u} X.vertices,⟨fun a b => X.adj a.down b.down⟩⟩
   map f := ⟨fun x => ⟨hom f x.down⟩,fun h => (hom f).map_rel h⟩

@@ -7,8 +7,8 @@ variable {S : Type v} [Ring S] {A B : Ordinal.{u} → Type w}
   [∀ α, AddCommGroup (A α)] [∀ α, Module S (A α)]
   [∀ α, AddCommGroup (B α)] [∀ α, Module S (B α)]
 
-/-- The section in Theorem 1.1 (1) ⇒ (2) from the map into the reflected tower.
-The identifications e cover the stages through κ+1; j fixes the stage maps below κ. -/
+/-- The section in Theorem 1.1 (1) ⇒ (2) from the map into the reflected tower. The identifications
+e are given through κ+1, and j fixes the stage maps below κ. -/
 theorem section_of_reflection (T : InverseSystem S A) (U : InverseSystem S B) (κ : Ordinal.{u})
     (cont : Function.Injective (T.toLimit κ)) (j : Ordinal.{u} →o Ordinal.{u})
     (hκ : succ κ ≤ j κ) (fixed : ∀ α < κ, j α = α)

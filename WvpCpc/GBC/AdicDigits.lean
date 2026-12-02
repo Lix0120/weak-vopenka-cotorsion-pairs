@@ -176,7 +176,7 @@ theorem binary_injective {S T : M} (s : r S (h.powerSet N.set)) (t : r T (h.powe
   · have nt : r n.1 T := not_not.1 (fun nt => bad (iff_of_false ns nt))
     exact power_succ_not_dvd N n (by simpa [ns,nt] using cmp)
 
-/-- A coded injection of the power set of the model's ω into its 2-adic integers. -/
+/-- An injection from the power set of ω into the 2-adic integers in the model. -/
 theorem continuum_le : ∃ f, Injection h (h.powerSet N.set) (completion N) f := by
   obtain ⟨_,f,ff,ev,_⟩ := (binary_class N).onSet h (h.powerSet N.set)
   exact ⟨f,h.IsFunction_of_values ff (fun x hx => ev x hx ▸ binary_mem N hx),fun x hx y hy e => binary_injective N hx hy ((ev x hx).symm.trans (e.trans (ev y hy)))⟩

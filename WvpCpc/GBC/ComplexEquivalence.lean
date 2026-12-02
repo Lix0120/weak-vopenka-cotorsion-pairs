@@ -23,7 +23,7 @@ instance (A : RingAxioms h R) : (totalFunctor A).IsEquivalence where
 /-- The total module of a material three-term complex. -/
 def equivalence (A : RingAxioms h R) : Complex h R ≌ MaterialModuleCat h (TriangularRing.fields (h:=h) R) := (totalFunctor A).asEquivalence
 
-/-- The triangular equivalence in Lemma 4.2 for the category of material right modules. -/
+/-- The equivalence of Lemma 4.2 for complexes of right modules in the model. -/
 def shortComplexEquivalence (A : RingAxioms h R) : ShortComplex (MaterialModuleCat h R) ≌ MaterialModuleCat h (TriangularRing.fields (h:=h) R) :=
   ((materialFunctor h R).asEquivalence).symm.trans (equivalence A)
 

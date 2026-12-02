@@ -5,7 +5,7 @@ namespace Cotorsion.GBC
 universe u v
 variable {M : Type u}
 
-/-- An elementary formula of class theory. Only set variables are bound. -/
+/-- An elementary formula of class theory with quantifiers over sets. -/
 inductive Elementary (k : ℕ) : ℕ → Type
   | falsum {n} : Elementary k n
   | eq {n} (i j : Fin n) : Elementary k n

@@ -117,7 +117,7 @@ theorem encode_surjective (f : ZFSet.{u}) (hf : f ∈ X.homSet Y) :
     obtain ⟨b,rfl⟩ := (Q.mem_iff _).1 hy
     exact graph_mem.2 ⟨a,rfl,congrArg Q.val ((h a).choose_spec.2 b hz).symm⟩
 
-/-- The set of all material graph homomorphisms. -/
+/-- The set of graph homomorphisms in the model. -/
 def homEquiv : (G ⟶ H) ≃ (X.homSet Y).toSet :=
   Equiv.ofBijective (fun f => ⟨encode P Q f,encode_mem P Q f⟩)
     ⟨fun _ _ e => encode_injective P Q (congrArg Subtype.val e),fun ⟨f,hf⟩ => by

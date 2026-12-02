@@ -13,52 +13,28 @@ import Mathlib.CategoryTheory.Subobject.HasCardinalLT
 import Mathlib.Order.TransfiniteIteration
 
 /-!
-# Grothendieck abelian categories have enough injectives
+# Enough injectives in a Grothendieck abelian category
 
-Let `C` be a Grothendieck abelian category. In this file, we formalize
-the theorem by Grothendieck that `C` has enough injectives.
+Let `G` be a generator of a Grothendieck abelian category `C`.
+An object `I` is injective iff `I ⟶ 0` has the right lifting property for all
+monomorphisms (`Preadditive.Injective.LiftingProperties`).
 
-We recall that injective objects can be characterized in terms of
-lifting properties (see the file `Preadditive.Injective.LiftingProperties`):
-an object `I : C` is injective iff the morphism `I ⟶ 0` has the right lifting
-property with respect to all monomorphisms.
+Let `p : X ⟶ Y`. By `generatingMonomorphisms_rlp`, the inclusions of subobjects of
+`G` suffice for the right lifting property. Every monomorphism is a transfinite
+composition of pushouts of the inclusions
+(`generatingMonomorphisms.exists_transfiniteCompositionOfShape`).
+The left lifting property with respect to `p` is preserved under pushouts and
+transfinite composition (`SmallObject.TransfiniteCompositionLifting`).
+A second proof uses Zorn's lemma on the subobjects `A ≤ A' ≤ B` with a lift
+`A' ⟶ X` of the square for `A ⟶ B` and `p`.
 
-The main technical lemma in this file is the lemma
-`generatingMonomorphisms_rlp` which states that
-if `G` is a generator of `C`, then a morphism `X ⟶ Y` has the right
-lifting property with respect to the inclusions of subobjects of `G`
-iff it has the right lifting property with respect to all
-monomorphisms. Then, we can apply the small object argument
-to the family of morphisms `generatingMonomorphisms G`
-which consists of the inclusions of subobjects of `G`. When it is
-applied to the morphism `X ⟶ 0`, the factorization given by the
-small object is a factorization `X ⟶ I ⟶ 0` where `I` is
-injective (because `I ⟶ 0` has the expected right lifting properties),
-and `X ⟶ I` is a monomorphism because it is a transfinite composition
-of monomorphisms (this uses the axiom AB5).
-
-The proof of the technical lemma `generatingMonomorphisms_rlp` that
-was formalized is not exactly the same as in the mathematical literature.
-Assume that `p : X ⟶ Y` has the lifting property with respect to
-monomorphisms in the family `generatingMonomorphisms G`.
-We would like to show that `p` has the right lifting property with
-respect to any monomorphism `i : A ⟶ B`. In various sources,
-given a commutative square with `i` on the left and `p` on the right,
-the ordered set of subobjects `A'` of `B` containing `A` equipped
-with a lifting `A' ⟶ X` is introduced. The existence of a lifting `B ⟶ X`
-is usually obtained by applying Zorn's lemma in this situation.
-Here, we split the argument into two separate facts:
-* any monomorphism `A ⟶ B` is a transfinite composition of
-pushouts of monomorphisms in `generatingMonomorphisms G`
-(see `generatingMonomorphisms.exists_transfiniteCompositionOfShape`);
-* the class of morphisms that have the left lifting property with
-respect to `p` is stable under transfinite composition
-(see the file `SmallObject.TransfiniteCompositionLifting`).
+The small object argument for `generatingMonomorphisms G` gives a factorization
+`X ⟶ I ⟶ 0`. By AB5, the transfinite composition `X ⟶ I` is monic.
+The right lifting property of `I ⟶ 0` gives injectivity of `I`.
 
 ## References
 
 - [Alexander Grothendieck, *Sur quelques points d'algèbre homologique*][grothendieck-1957]
-
 -/
 
 universe w v u
@@ -71,11 +47,9 @@ variable {C : Type u} [Category.{v} C]
 
 namespace IsGrothendieckAbelian
 
-/-- Given an object `G : C`, this is the family of morphisms in `C`
-given by the inclusions of all subobjects of `G`. If `G` is a separator,
-and `C` is a Grothendieck abelian category, then any monomorphism in `C`
-is a transfinite composition of pushouts of monomorphisms in this family
-(see `generatingMonomorphisms.exists_transfiniteCompositionOfShape`). -/
+/-- The inclusions of subobjects of `G`. If `G` is a separator in a Grothendieck abelian category,
+every monomorphism is a transfinite composition of pushouts of the inclusions
+(`generatingMonomorphisms.exists_transfiniteCompositionOfShape`). -/
 def generatingMonomorphisms (G : C) : MorphismProperty C :=
   MorphismProperty.ofHoms (fun (X : Subobject G) ↦ X.arrow)
 
@@ -122,9 +96,8 @@ variable {G} (hG : IsSeparator G)
 
 include hG
 
-/-- If `p : X ⟶ Y` is a monomorphism that is not an isomorphism, there exists
-a subobject `X'` of `Y` containing `X` (but different from `X`) such that
-the inclusion `X ⟶ X'` is a pushout of a monomorphism in the family
+/-- Let `p : X ⟶ Y` be a monomorphism that is not an isomorphism. There is a subobject `X'` of `Y`
+strictly containing `X` for which the inclusion `X ⟶ X'` is a pushout of a member of
 `generatingMonomorphisms G`. -/
 lemma exists_pushouts
     {X Y : C} (p : X ⟶ Y) [Mono p] (hp : ¬ IsIso p) :
@@ -137,8 +110,8 @@ lemma exists_pushouts
     rintro _ rfl f
     obtain ⟨a, ha⟩ := h f
     exact ⟨a, ha, fun b hb => (cancel_mono p).mp (hb.trans ha.symm)⟩
-  -- we use the subobject `X'` of `Y` that is generated by the images of `p : X ⟶ Y`
-  -- and `f : G ⟶ Y`: this is the pushout of `p` and `f` along their pullback
+  -- Let X' be the subobject of Y generated by the images of p and f.
+  -- The pushout of the projections from the pullback of p and f gives X'.
   refine ⟨pushout (pullback.fst p f) (pullback.snd p f), pushout.inl _ _,
     pushout.desc p f pullback.condition,
     ⟨_, _, _, (Subobject.underlyingIso _).hom ≫ pullback.fst _ _,
@@ -169,12 +142,9 @@ lemma exists_larger_subobject {X : C} (A : Subobject X) (hA : A ≠ ⊤) :
 variable {X : C}
 
 open Classical in
-/-- Assuming `G : C` is a generator, `X : C`, and `A : Subobject X`,
-this is a subobject of `X` which is `⊤` if `A = ⊤`, and otherwise
-it is a larger subobject given by the lemma `exists_larger_subobject`.
-The inclusion of `A` in `largerSubobject hG A` is a pushout of
-a monomorphism in the family `generatingMonomorphisms G`
-(see `pushouts_ofLE_le_largerSubobject`). -/
+/-- Let `A` be a subobject of `X`. For `A = ⊤`, `largerSubobject hG A = ⊤`. For `A < ⊤`,
+`exists_larger_subobject` gives a strictly larger subobject. The inclusion is a pushout of a member
+of `generatingMonomorphisms G` (`pushouts_ofLE_le_largerSubobject`). -/
 noncomputable def largerSubobject (A : Subobject X) : Subobject X :=
   if hA : A = ⊤ then ⊤ else (exists_larger_subobject hG A hA).choose
 
@@ -231,11 +201,8 @@ section
 variable (A₀ : Subobject X) (J : Type w) [LinearOrder J] [OrderBot J] [SuccOrder J]
   [WellFoundedLT J]
 
-/-- Let `C` be a Grothendieck abelian category with a generator (`hG`),
-`X : C`, `A₀ : Subobject X`. Let `J` be a well ordered type. This is
-the functor `J ⥤ MonoOver X` which corresponds to the evaluation
-at `A₀` of the transfinite iteration of the map
-`largerSubobject hG : Subobject X → Subobject X`. -/
+/-- Let `J` be well ordered and let `A₀` be a subobject of `X`. Transfinite iteration of
+`largerSubobject hG` from `A₀` gives a functor `J ⥤ MonoOver X`. -/
 @[simps]
 noncomputable def functorToMonoOver : J ⥤ MonoOver X where
   obj j := MonoOver.mk' (transfiniteIterate (largerSubobject hG) j A₀).arrow
@@ -300,10 +267,8 @@ noncomputable def transfiniteCompositionOfShapeOfEqTop
 
 variable (f)
 
-/-- Let `C` be a Grothendieck abelian category. Assume that `G : C` is a generator
-of `C`. Then, any morphism in `C` is a transfinite composition of pushouts
-of monomorphisms in the family `generatingMonomorphisms G` which consists
-of the inclusions of the subobjects of `G`. -/
+/-- Let `G` be a generator of a Grothendieck abelian category. Every monomorphism is a transfinite
+composition of pushouts of inclusions of subobjects of `G`. -/
 lemma exists_transfiniteCompositionOfShape :
     ∃ (J : Type w) (_ : LinearOrder J) (_ : OrderBot J) (_ : SuccOrder J)
         (_ : WellFoundedLT J),
@@ -420,9 +385,8 @@ instance : HasFunctorialFactorization (monomorphisms C) (monomorphisms C).rlp :=
     ← generatingMonomorphisms_rlp hG]
   infer_instance
 
-/-- A (functorial) factorization of any morphisms in a Grothendieck abelian category
-as a monomorphism followed by a morphism which has the right lifting property
-with respect to all monomorphisms. -/
+/-- A functorial factorization into a monomorphism and a morphism with the right lifting property
+for all monomorphisms. -/
 noncomputable abbrev monoMapFactorizationDataRlp {X Y : C} (f : X ⟶ Y):
     MapFactorizationData (monomorphisms C) (monomorphisms C).rlp f :=
   (functorialFactorizationData _ _).factorizationData f

@@ -22,8 +22,8 @@ def pointed (F : Presheaf h) (I S : M) : PointedRightAction (injectiveMonoid h I
   one_act x _ := F.act_one x
   mul_act := F.mul_act
 
-/-- The right modules k, Mᵦ and Eₐ of §2 are the linearizations of the constant presheaf,
-the presheaf of injections into Hᵦ and the presheaf Fₐ. -/
+/-- In §2, k̲, Mᵦ, and Eₐ are the linearizations of the constant
+presheaf, the presheaf of injections into Hᵦ, and Fₐ, respectively. -/
 def linearization (N : NaturalNumbers h) (F : Presheaf h) (I S : M) :=
   ((F.pointed I S).exists_extension (TwoElementRing.coefficients N)).some
 
@@ -96,8 +96,8 @@ theorem Hom.equivariant {I S a x : M} (ha : r a (injectiveCarrier h I S)) (hx : 
     exact congrArg (h.opair U) (f.naturality U V g z ((mem_objects h).1 hU).2 ((mem_objects h).1 hV).2 inj hz)
   · simp only [f.on_pair,act_arrow,source_tag,target_tag,e,ite_false,f.on_zero]
 
-/-- The module map on generators δ_z ↦ δ_{f(z)}; augmentation gives uᵦ and εₐ
-and the inclusion of the first summand gives ιᵦ. -/
+/-- On generators, δ_z ↦ δ_{f(z)}. Augmentation gives uᵦ
+and εₐ. The inclusion of the first summand gives ιᵦ. -/
 theorem Hom.linear (N : NaturalNumbers h) {I S : M} (sub : SubsetOf r S (objects h I)) :
     ∃ g, Linear h ((twoElementAlgebra N I S).fields 0) (linearization N F I S).fields (linearization N G I S).fields g ∧
       ∀ x, (hx : r x (F.carrier S)) →

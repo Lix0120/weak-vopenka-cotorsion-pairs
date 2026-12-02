@@ -105,7 +105,7 @@ private theorem stages_above {θ : M} (ot : OrdinalIn r θ) :
   exact step ▸ h.lt_ordinalBound (ord i (Model.ordinal_mem oj ij)).1
     (h.mem_unionPair.2 (Or.inl (h.mem_range.2 ⟨i,ev i ij ▸ h.entry_value fs ij⟩)))
 
-/-- The stages in the conclusion can both be taken above θ. -/
+/-- Both stages may be chosen above θ. -/
 theorem noncanonical_above (gw : GenericWVP N) (L : RelationalLanguage N) {θ : M} (ot : OrdinalIn r θ)
     (cH : h.ClassMap H) (cπ : h.ClassMap π)
     (obj : ∀ i, OrdinalIn r i → r θ i → L.Structure (H i))

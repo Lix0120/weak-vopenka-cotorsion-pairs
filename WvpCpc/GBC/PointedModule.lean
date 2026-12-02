@@ -6,7 +6,7 @@ universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes}
 noncomputable section
 
-/-- A set with a basepoint and a right action of a monoid with zero. The argument s of act is the scalar. -/
+/-- A pointed set with a right action of a monoid with zero. The scalar is the argument s of act. -/
 structure PointedRightAction (S : MaterialMonoidWithZero h) where
   carrier : M
   basis : M

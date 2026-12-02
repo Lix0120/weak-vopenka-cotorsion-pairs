@@ -48,7 +48,7 @@ theorem vertices_in_basis {I S H : M} (hI : ∃ x, r x I) (sub : SubsetOf r S (o
   have d := (h.opair_inj ((ev y hy).symm.trans (e.trans (ev z hz)))).2
   exact (val y b cb).symm.trans ((congrArg (fun f => h.value f b) d).trans (val z b cb))
 
-/-- |H| ≤ |M(H)| inside the GBC model. -/
+/-- |H| ≤ |M(H)| in the model. -/
 theorem vertices_in_module (N : NaturalNumbers h) {I S H : M} (hI : ∃ x, r x I) (sub : SubsetOf r S (objects h I))
     (reps : ∀ G, IsGraph r G → (∃ f, Injection h (h.first G) I f) → ∃ C, r C S ∧ Isomorphic h G C)
     (gH : IsGraph r H) : ∃ f, Injection h (h.first H) ((linearization N (injections (h := h) H gH) I S).fields 0) f := by

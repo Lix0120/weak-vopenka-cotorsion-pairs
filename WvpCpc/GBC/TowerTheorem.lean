@@ -23,14 +23,14 @@ theorem exists_almostFull_graph_functor (N : NaturalNumbers h) :
 
 namespace InternalModule
 
-/-- Every continuous ordinal-indexed tower of right R-modules has a successor bonding map with a section. -/
+/-- For every continuous ordinal-indexed tower of right R-modules, some successor bonding map has a section. -/
 def TowerSections (h : Model r classes) (R : RingFields M) := ∀ T : OrdinalSystem h R, T.Continuous →
   ∃ a, OrdinalIn r a ∧ ∃ s, Linear h (R 0) (T.obj a) (T.obj (h.successor a)) s ∧
     ∀ x, r x (T.obj a 0) → h.value (T.map a (h.successor a)) (h.value s x)=x
 
 end InternalModule
 
-/-- Theorem 1.1 in every two-sorted model of GBC. -/
+/-- Theorem 1.1 in GBC. Let T(R) be the tower assertion over R. Then WVP, (∀ R, T(R)), and $T(\mathbb{Z})$ are equivalent. -/
 theorem theorem_1_1 (N : NaturalNumbers h) :
     (SatisfiesWVP r classes ↔ ∀ R : RingFields M, RingAxioms h R → TowerSections h R) ∧
     ((∀ R : RingFields M, RingAxioms h R → TowerSections h R) ↔ TowerSections h (InternalInteger.fields N)) := by

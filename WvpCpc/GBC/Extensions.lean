@@ -33,7 +33,7 @@ def HasSection (s : ZFSet.{u}) (Y Z : ModuleCode.{u}) (p : ZFSet.{u}) : Prop :=
 
 variable {S : Type u} [Ring S] [ScalarCarrier S]
 
-/-- The material codes of all S-modules, allowing every material carrier and every presentation. -/
+/-- The set codes of S-modules on all carriers in the model. -/
 def IsModule (S : Type u) [Ring S] [ScalarCarrier S] (X : ModuleCode.{u}) : Prop :=
   ∃ M : ModuleCat.{u} S, Nonempty (X.Presentation M)
 

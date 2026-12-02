@@ -9,7 +9,7 @@ variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model 
 namespace ForcingOrder
 variable (P : ForcingOrder h) (C : P.CheckNames)
 
-/-- The generic extension may decide either disjunct of PID or ISP. -/
+/-- A condition forcing PID or ISP gives the coloring bound. -/
 theorem bounded_of_forces_pidOrISP (N : NaturalNumbers h) {κ D p : M}
     (ok : OrdinalIn r κ) (inf : SubsetOf r N.set κ) (cc : P.SquareCC κ)
     (upper : ∀ A, SubsetOf r A D → CardLE h A κ → ∃ z, r z D ∧ ∀ x, r x A → SubsetOf r x z)
@@ -57,7 +57,7 @@ theorem bounded_of_forces_pidOrISP (N : NaturalNumbers h) {κ D p : M}
 
 end ForcingOrder
 
-/-- Proposition B.1(ii) in every material GBC model. -/
+/-- Proposition B.1(ii) in every GBC model. -/
 theorem proposition_B_1_ii (N : NaturalNumbers h) {κ p : M} (P : ForcingOrder h)
     (ok : OrdinalIn r κ) (inf : SubsetOf r N.set κ) (cc : P.SquareCC κ) (mp : r p P.carrier)
     (big : P.Forces ForcingOrder.uncountableFormula ![P.checkNames.name κ,P.checkNames.name N.set] p)

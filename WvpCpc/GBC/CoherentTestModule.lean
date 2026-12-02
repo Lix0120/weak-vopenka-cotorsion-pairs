@@ -41,8 +41,8 @@ universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes}
 noncomputable section
 
-/-- Over the graph ring of §2, the module G gives the right coherent ring and
-the cyclic module with the resolution of Corollary A.1. -/
+/-- For the graph ring of §2, G gives the right coherent ring and
+the cyclic module with the free resolution of Corollary A.1. -/
 theorem coherent_test_module (N : NaturalNumbers h) {I S : M} (sub : SubsetOf r S (objects h I))
     (base : r (completeGraph h I) S)
     (reps : ∀ H, IsGraph r H → (∃ f, Injection h (h.first H) I f) → ∃! C, r C S ∧ Isomorphic h H C) :

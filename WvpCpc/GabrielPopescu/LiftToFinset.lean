@@ -12,12 +12,11 @@ import Mathlib.CategoryTheory.Preadditive.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
-# Additional results about the `liftToFinset` construction
+# Finite subcoproducts and `liftToFinset`
 
-If `f` is a family of objects of `C`, then there is a canonical cocone whose cocone point is the
-coproduct of `f` and whose legs are given by the inclusions of the finite subcoproducts. If `C`
-is preadditive, then we can describe the legs of this cocone as finite sums of projections followed
-by inclusions.
+Let `f` be a family of objects of `C`. The inclusions of the finite subcoproducts
+give a cocone with vertex the coproduct of `f`. If `C` is preadditive, each leg
+is a finite sum of composites of projections and inclusions.
 -/
 
 universe w v u
@@ -33,7 +32,7 @@ section SigmaPi
 
 variable {β : Type w} [DecidableEq β] (f : β → C) [HasCoproduct f]
 
-/-- In the presence of 0-morphisms we can define a projection morphism from any coproduct. -/
+/-- The projection from a coproduct to a summand in a category with zero morphisms. -/
 def Sigma.π (b : β) : ∐ f ⟶ f b :=
   Limits.Sigma.desc (Function.update (fun _ ↦ 0) b (𝟙 _))
 
@@ -51,8 +50,8 @@ namespace CoproductsFromFiniteFiltered
 
 variable [HasFiniteCoproducts C]
 
-/-- The converse of the construction in `liftToFinsetColimitCocone`: we can form a cocone on the
-coproduct of `f` whose legs are the coproducts over the finite subsets of `α`. -/
+/-- The cocone over the finite subcoproducts of `f` with vertex the coproduct of `f`, as in
+`liftToFinsetColimitCocone`. -/
 @[simps!]
 def finiteSubcoproductsCocone {α : Type w} (f : α → C) [HasCoproduct f] :
     Cocone (liftToFinsetObj (Discrete.functor f)) where

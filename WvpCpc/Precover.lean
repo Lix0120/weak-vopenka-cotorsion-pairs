@@ -11,7 +11,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 def IsPrecover (A : C → Prop) {P X : C} (p : P ⟶ X) : Prop :=
   A P ∧ ∀ (Y : C), A Y → ∀ f : Y ⟶ X, ∃ g : Y ⟶ P, g ≫ p = f
 
-/-- The pullback argument in §2: a special precover is a precover. -/
+/-- Every special precover is a precover by the pullback argument of §2. -/
 theorem isPrecover_of_shortExact {A B : C → Prop} (hAB : IsCotorsionPair A B)
     {X P K : C} (hP : A P) (hK : B K) (j : K ⟶ P) (p : P ⟶ X) (w : j ≫ p = 0)
     (h : (ShortComplex.mk j p w).ShortExact) : IsPrecover A p :=

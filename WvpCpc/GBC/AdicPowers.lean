@@ -34,7 +34,7 @@ theorem succ_val (n : N.Element) : (n+1).1=h.successor n.1 := (N.plus_succ n.2 N
 theorem powTwo_succ (n : N.Element) : N.powTwo (n+1)=N.powTwo n+N.powTwo n :=
   Subtype.ext ((congrArg (h.value N.powers) (N.succ_val n)).trans (N.powers_exist.choose_spec.2.2 _ n.2))
 
-/-- The internal power of two at n is at least n+1. -/
+/-- In the model, 2ⁿ ≥ n + 1. -/
 theorem powTwo_bound (n : N.Element) : ∃ k : N.Element, N.powTwo n=(n+1)+k := by
   let v := Expr.var (A:=ℕ)
   let φ : SetFormula 0 := .exIn 5 (v 0) (.eq (.app (v 1) (v 2)) (.app (.app (v 3) (v 4)) (v 5)))

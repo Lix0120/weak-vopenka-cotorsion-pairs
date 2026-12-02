@@ -6,7 +6,7 @@ open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
 universe u v
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-/-- Extend a map from the kernel of an epimorphism with cokernel term X when Ext¹(X,B)=0. -/
+/-- If Ext¹(X,B) = 0, every map to B from the kernel of an epimorphism onto X extends to its source. -/
 theorem ExtOrth.extend {B : C} (S : ShortComplex C) (hs : S.ShortExact) (h : ExtOrth S.X₃ B)
     (f : S.X₁ ⟶ B) : ∃ g : S.X₂ ⟶ B, S.f ≫ g = f := by
   letI : Mono S.f := hs.mono_f
@@ -51,7 +51,7 @@ theorem ExtOrth.of_extends (S : ShortComplex C) (hs : S.ShortExact) [Projective 
   refine ⟨s,(cancel_epi S.g).mp ?_⟩
   rw [← assoc,hs.exact.g_desc,Preadditive.sub_comp,kp,assoc,w,comp_zero,sub_zero,comp_id]
 
-/-- Lift a commuting square from a projective presentation through an extension. -/
+/-- A lift of a commuting square from a projective presentation through an extension. -/
 theorem ExtOrth.lift_presentation (S E : ShortComplex C) (hs : S.ShortExact) (he : E.ShortExact)
     [Projective S.X₂] (ho : ExtOrth S.X₃ E.X₁) (u : S.X₂ ⟶ E.X₃) (f : S.X₁ ⟶ E.X₂)
     (h : f ≫ E.g = S.f ≫ u) : ∃ g : S.X₂ ⟶ E.X₂, S.f ≫ g = f ∧ g ≫ E.g = u := by

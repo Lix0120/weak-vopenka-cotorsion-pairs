@@ -118,7 +118,7 @@ theorem forces_someISP_of_bound (P : ForcingOrder h) (C : P.CheckNames) (N : Nat
 
 end ForcingOrder
 
-/-- If some set forcing forces ISP at some regular μ ≥ ℵ₂, WVP is equivalent to CPC. -/
+/-- If some set forcing forces ISP(μ) for a regular μ ≥ ℵ₂, then WVP ⇔ CPC. -/
 theorem wvp_iff_cpc_of_forceable_isp (N : NaturalNumbers h) (P : ForcingOrder h) {p : M}
     (mp : r p P.carrier) (isp : P.Forces ForcingOrder.existsISPFormula ![P.checkNames.name N.set] p) :
     SatisfiesWVP r classes ↔ SatisfiesCPC r classes := by

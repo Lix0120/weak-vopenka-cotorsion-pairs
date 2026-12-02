@@ -42,7 +42,7 @@ theorem increasing_sizes (X : M) :
   exact ModelOps.increasing_sizes (T.obj_class.comp h h.classMap_first) bc large X
 
 include T in
-/-- Restrict the graph system to the subsequence with increasing vertex cardinalities. -/
+/-- A subsequence of the graph system with strictly increasing vertex cardinalities. -/
 theorem thin (X : M) : ∃ S : ReverseGraphSystem h,
     (∀ i, OrdinalIn r i → ∀ f, ¬ Injection h (h.first (S.obj i)) X f) ∧
     ∀ j, OrdinalIn r j → ∀ i, r i j → ∀ f, ¬ Injection h (h.first (S.obj j)) (h.first (S.obj i)) f := by

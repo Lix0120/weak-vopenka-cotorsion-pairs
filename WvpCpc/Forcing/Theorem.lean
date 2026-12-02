@@ -29,7 +29,7 @@ theorem exact_at_condition (S : ShortComplex (SheafOfModules.{u} R)) (hS : S.Sho
   letI : Epi S.g := hS.epi_g
   exact hS.map L
 
-/-- The two completeness sequences with their short exactness at each condition. -/
+/-- Both approximation sequences are short exact at every condition. -/
 def ForcedComplete (A D : SheafOfModules.{u} R → RegularOpen P) : Prop :=
   ∀ X : SheafOfModules.{u} R,
     (∃ (K E : SheafOfModules R) (j : K ⟶ E) (g : E ⟶ X) (w : j ≫ g = 0),

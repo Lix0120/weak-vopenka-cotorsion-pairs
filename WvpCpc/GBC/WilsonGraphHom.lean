@@ -147,8 +147,8 @@ def homEquiv (P : Presents h A D c) (Q : Presents h B E d) :
 
 end Presents
 
-/-- Wilson's nontrivial morphism on closure stages for a diagram of internal colored incidence graphs.
-Only the object map is required to be a class of the model. -/
+/-- Wilson's nontrivial homomorphism between closure stages of a
+diagram of internal colored incidence graphs with class object map. -/
 theorem nontrivial_colored_of_modelWVP (hw : ModelWVP r classes) {f : M → M} (hf : h.ClassMap f)
     (fo : ∀ a, OrdinalIn r a → OrdinalIn r (f a)) {U : M → Type v} (A : ∀ a, Colored n (U a))
     (D : M → GraphData n M) (c : ∀ a, U a → M) (P : ∀ a, Presents h (A a) (D a) (c a))

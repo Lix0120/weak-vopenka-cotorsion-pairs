@@ -11,7 +11,7 @@ noncomputable section
 
 def restrictVector (a x : M) := h.bin (X 3) (ContractedMonoidRing.elem (TwoElementRing.coefficients N) (injectiveMonoid h I S) a) x
 
-/-- xᵤ ∈ X idᵤ and xᵥ restricted to U equals xᵤ whenever U ⊆ V. -/
+/-- The compatible families xᵤ ∈ X idᵤ with xᵥ|U = xᵤ for U ⊆ V. -/
 def CompatibleModule (z : M) := IsFunction r (smallSubsets h H I) (X 0) z ∧
   (∀ U, r U (smallSubsets h H I) → restrictVector (I:=I) (S:=S) (X:=X) N (D.identityArrow U) (h.value z U)=h.value z U) ∧
   ∀ U, r U (smallSubsets h H I) → ∀ V, r V (smallSubsets h H I) → SubsetOf r U V →

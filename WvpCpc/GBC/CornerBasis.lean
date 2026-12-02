@@ -23,7 +23,7 @@ theorem point_class {U V x : M → M} (cu : h.ClassMap U) (cv : h.ClassMap V) (c
 private theorem notBase_class (z : M) : {p | h.second p≠D.baseValue F z (h.first p)} ∈ classes :=
   h.class_neg (h.classMap_second.equalizer h (h.classMap_first.comp h (D.baseValue_class F z)))
 
-/-- F(rep U) with the distinguished restriction of the global element removed. -/
+/-- F(rep U) minus the restriction of the distinguished global element. -/
 def reducedBasis (z U : M) := h.classSection (D.notBase_class F z) U (F.obj (D.rep U))
 theorem reducedBasis_class (z : M) : h.ClassMap (D.reducedBasis F z) :=
   h.classMap_classSection (D.notBase_class F z) h.classMap_id (D.rep_class.comp h F.obj_class)

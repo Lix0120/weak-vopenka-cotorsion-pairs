@@ -144,7 +144,7 @@ theorem compatible_iff_section (N : NaturalNumbers h) (F : Presheaf h) {z : M} :
   ⟨fun ⟨ff,fix,res⟩ => ⟨ff,fix,res⟩,fun s => ⟨s.func,s.fixed,s.restrict⟩⟩
 
 include sub in
-/-- The coded bijection sends φ to the family (φ(δᵢ)) of its values on the inclusions. -/
+/-- The evaluation bijection φ ↦ (φ(δᵢ)) on the inclusions. -/
 theorem evaluation (N : NaturalNumbers h) (F : Presheaf h) :
     let R := (twoElementAlgebra N I S).fields 0
     let G := Presheaf.injections (h:=h) H gH

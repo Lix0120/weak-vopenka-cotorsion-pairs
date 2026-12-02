@@ -5,7 +5,8 @@ namespace Cotorsion.IntegerMatrix
 universe u v w k l
 variable {I : Type u} {J : Type v} {U : Type w} {K : Type k} [AddCommGroup K] {L : Type l} [AddCommGroup L]
 
-/-- Apply an integral matrix with finite columns to vectors over an abelian group. -/
+/-- The action of an integral matrix with finite columns on finitely supported vectors over an
+abelian group. -/
 noncomputable def apply (f : (I →₀ ℤ) →+ (J →₀ ℤ)) : (I →₀ K) →+ (J →₀ K) :=
   Finsupp.liftAddHom fun i =>
     { toFun x := Finsupp.mapRange (fun z : ℤ => z • x) (zero_smul _ _) (f (Finsupp.single i 1))

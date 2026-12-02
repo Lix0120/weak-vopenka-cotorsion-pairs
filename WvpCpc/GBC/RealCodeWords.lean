@@ -56,7 +56,7 @@ theorem RealCode.words {S : M} (c : N.RealCode S) : N.RealCode (N.words S) := by
     have m (jw : r j N.set) := (N.mem_rows cf hi iw jw).symm.trans ((congrArg (fun z => r (h.opair i j) z) eq).to_iff.trans (N.mem_rows cf i' iw jw))
     exact ⟨fun jw => (m (sub _ wi _ jw)).1 jw,fun jw => (m (sub _ vi _ jw)).2 jw⟩
 
-/-- A model-coded sequence of reals is coded by a real in the model. -/
+/-- A real in the model codes each internal sequence of reals. -/
 theorem RealCode.sequences {S : M} (c : N.RealCode S) : N.RealCode (h.functions N.set S) := by
   obtain ⟨f,cf,sub,inj⟩ := c
   have cr := h.classMap_classSection (rowClass_mem cf) h.classMap_id (h.classMap_const (h.product N.set N.set))

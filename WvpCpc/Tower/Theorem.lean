@@ -30,7 +30,7 @@ theorem fixed_ordinal_lt_critical {δ θ : Ordinal.{u}} (hδ : δ < θ)
 variable {S : Type u} [Ring S] {A : Ordinal.{u} → Type u}
   [∀ α, AddCommGroup (A α)] [∀ α, Module S (A α)] (T : InverseSystem S A)
 
-/-- Theorem 1.1, (1) ⇒ (2). The stage maps need only be jointly injective at the nonzero limits. -/
+/-- Theorem 1.1, (1) ⇒ (2), assuming joint injectivity of the stage maps at nonzero limits. -/
 theorem section_of_weakVopenka (hw : WeakVopenka.{u})
     (hc : ∀ δ, IsSuccLimit δ → Function.Injective (T.toLimit δ)) :
     ∃ κ : Ordinal.{u}, ∃ s : A κ →ₗ[S] A (succ κ), (T.map (le_succ κ)).comp s = LinearMap.id := by

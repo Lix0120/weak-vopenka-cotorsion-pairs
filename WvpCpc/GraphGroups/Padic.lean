@@ -17,7 +17,8 @@ theorem continuum_le_padicInt : 𝔠 ≤ Cardinal.mk ℤ_[2] := by
   have hi : Function.Injective f := fun _ _ h => Subtype.ext (congrArg (fun z : ℤ_[2] => z.1) h)
   exact (continuum_le_cardinal_of_isOpen ℚ_[2] Metric.isOpen_ball hs).trans (mk_le_of_injective hi)
 
-/-- Up to continuum many algebraically independent 2-adic integers. -/
+/-- For every index set of cardinality at most the continuum, there is an algebraically independent
+family of 2-adic integers with that index set. -/
 theorem exists_algebraicIndependent_padicInt (ι : Type) (hi : Cardinal.mk ι ≤ 𝔠) :
     ∃ w : ι → ℤ_[2], AlgebraicIndependent ℤ w := by
   obtain ⟨J,x,hx⟩ := exists_isTranscendenceBasis' ℤ (Int.cast_injective (α := ℤ_[2]))

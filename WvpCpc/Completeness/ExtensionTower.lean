@@ -47,8 +47,8 @@ private theorem transfer_middle {K P X Z : ModuleCat.{u} S} (e : Z ≅ P) (j : K
   exact ⟨w',ShortComplex.shortExact_of_iso eq he⟩
 
 include hAB in
-/-- The continuous tower of Corollary 1.2, where a successor step is nonsplit until
-its source is in A; a stage in A is followed by its identity map. -/
+/-- The continuous tower of Corollary 1.2. Each successor map is nonsplit until the current module
+is in A. For a module in A, the successor map is the identity. -/
 theorem IsCotorsionPair.exists_extensionTower (M : ModuleCat.{u} S) :
     ∃ (P : Ordinal.{u} → ModuleCat.{u} S) (T : InverseSystem S (fun i => ↥(P i))), P 0 = M ∧
       (∀ i, IsSuccLimit i → Function.Bijective (T.toLimit i)) ∧

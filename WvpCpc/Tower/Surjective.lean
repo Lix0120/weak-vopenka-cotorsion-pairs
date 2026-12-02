@@ -39,7 +39,7 @@ theorem surjective
     {α β : Set.Iic δ} (h : α ≤ β) : Function.Surjective (a.map h) := by
   classical
   intro x
-  -- Below α take the restrictions of x. Above α choose a lift of the earlier family.
+  -- At and below α, the values are the restrictions of x. Above α, choose a lift of the earlier family.
   let step (t : Set.Iic δ) (v : ∀ j : Set.Iic δ, j < t → A j) : A t :=
     if ht : t ≤ α then a.map ht x
     else Classical.epsilon (fun y : A t => ∀ (j : Set.Iic δ) (hj : j < t),

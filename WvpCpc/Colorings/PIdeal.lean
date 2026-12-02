@@ -58,7 +58,7 @@ def pIdeal (upper : ∀ a : Set D, a.Countable → BddAbove a) : PIdeal D where
       rintro x ⟨hx,hn⟩
       exact ⟨hx,Classical.byContradiction (fun h => hn (mem_iUnion.mpr ⟨j,hx,h⟩))⟩
 
-/-- A set orthogonal to the P-ideal has finitely many colors below each bound. -/
+/-- For a set orthogonal to the P-ideal, the set of colors below each bound is finite. -/
 theorem bounded_orthogonal {Z : Set D} (hZ : ∀ a ⊆ Z, a ∈ c.idealSets → a.Finite) (E : D) :
     ∃ n : ℕ, ∀ x ∈ Z, x ≤ E → c.c x E ≤ n := by
   classical

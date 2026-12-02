@@ -91,7 +91,7 @@ theorem limit_of_history {s : M}
 
 end Choices
 
-/-- The class recursion from Corollary 1.2, with set-coded histories and actual successor and limit choices. -/
+/-- The class recursion in Corollary 1.2 on set-coded histories, with the choices at successor and limit ordinals. -/
 theorem ordinalTower (C : Fin 2 → Set M) (R : RingFields M) (hc : ∀ i, C i ∈ classes)
     (ring : RingAxioms h R) (pair : evaluate h C AlgebraFormula.pair (ringList R) (R 0)) (X : Fields M) :
     ∃ (c : Choices h C R) (G : Set M), G ∈ classes ∧

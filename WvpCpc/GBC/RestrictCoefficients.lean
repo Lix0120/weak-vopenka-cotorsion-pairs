@@ -49,7 +49,7 @@ theorem restrict_value {s : M} (hs : r s N.carrier) (X : Fields M) (x : M) :
     h.bin (restrict (S:=S) N X 3) s x = h.bin (X 3) (scalar N S s) x :=
   congrArg (fun t => h.value t x) ((h.compose_value (scalars_func N S) hs).trans (congrArg (h.value (X 3)) (scalars_val N S hs)))
 
-/-- Restriction of an internal right module along a ↦ a·1. -/
+/-- Restriction of scalars from the contracted monoid ring to its coefficient ring. -/
 theorem restrict_module {X : Fields M} (B : RightModule h A.fields X) : RightModule h N.fields (restrict (S:=S) N X) := by
   refine ⟨B.toAdditive,h.compose_function (scalars_func N S) B.smul_func,?_,?_,?_,?_,?_,?_⟩
   · intro x hx

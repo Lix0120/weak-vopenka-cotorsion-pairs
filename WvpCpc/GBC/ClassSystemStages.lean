@@ -8,7 +8,7 @@ variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model 
 variable (T : OrdinalSystem h R)
 noncomputable section
 
-/-- The indices of the center A₀ and the factors A_{ξ+1} for ξ < α. -/
+/-- The index for A₀ and the indices for the factors A_{ξ+1}, ξ < α. -/
 def indices (h : Model r classes) (a : M) := h.unionPair (h.successor h.emptySet) (h.classImage h.classMap_successor a)
 
 theorem mem_indices {a i : M} : r i (indices h a) ↔ i = h.emptySet ∨ ∃ x, r x a ∧ h.successor x = i := by

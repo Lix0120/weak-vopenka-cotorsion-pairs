@@ -126,7 +126,7 @@ def tower : InverseSystem S (fun α => ↥(stage E M α)) where
   map_self i := by change (bond E M i i).hom = LinearMap.id; rw [bond_self]; rfl
   map_comp h g := congrArg ModuleCat.Hom.hom (bond_comp E M h g)
 
-/-- The map after α is the chosen morphism, transported along the identification of the middle module. -/
+/-- The successor map at α is the chosen morphism under the identification of the middle module. -/
 theorem tower_succ (i : Ordinal.{u}) : ModuleCat.ofHom ((tower E M).map (le_succ i)) =
     eqToHom (stage_succ E M i) ≫ (E (stage E M i)).map := by
   change bond E M i (succ i) = _

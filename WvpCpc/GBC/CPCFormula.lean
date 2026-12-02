@@ -21,7 +21,7 @@ def ring : SetFormula k :=
     law (.eq (mul x (add y z)) (add (mul x y) (mul x z))),
     law (.eq (mul (add x y) z) (add (mul x z) (mul y z)))]
 
-/-- Ext¹(X,Y) = 0. Slots 0–4 give the ring, 5–8 give X, and 9–12 give Y. -/
+/-- Ext¹(X,Y) = 0. Variables 0–4 give the ring, 5–8 give X, and 9–12 give Y. -/
 def orthogonal : SetFormula k :=
   let X := fields 5
   let Y := fields 9

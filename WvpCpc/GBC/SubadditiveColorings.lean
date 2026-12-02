@@ -76,7 +76,7 @@ theorem bounded_of_no_stronglyUnbounded (N : NaturalNumbers h) {D : M}
     · exact Or.inr e
     · exact (lt g).elim
 
-/-- Above a stage the same bound holds, by extension of a coloring by zero. -/
+/-- Extension of a coloring by zero gives the same bound on each cone. -/
 theorem BoundedSubadditive.cone (N : NaturalNumbers h) {D : M} (bounded : BoundedSubadditive N D) (a : M) :
     BoundedSubadditive N (cone (h := h) D a) := by
   classical

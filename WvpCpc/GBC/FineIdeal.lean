@@ -8,8 +8,8 @@ universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes}
 noncomputable section
 
-/-- A fine ideal whose positive quotient has κ⁺-cc square gives a bound for every
-subadditive coloring on a κ⁺-directed set. -/
+/-- If the square of the positive quotient by the fine ideal has the κ⁺-chain condition,
+each subadditive coloring on the κ⁺-directed set is bounded on a cofinal subset. -/
 theorem bounded_of_fine {N : NaturalNumbers h} {κ D : M} (I : FineIdeal N κ D)
     (hω : CardLE h N.set κ)
     (upper : ∀ A, SubsetOf r A D → CardLE h A κ → ∃ z, r z D ∧ ∀ x, r x A → SubsetOf r x z)

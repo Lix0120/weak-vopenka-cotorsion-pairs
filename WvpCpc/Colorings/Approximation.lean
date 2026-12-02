@@ -57,8 +57,8 @@ theorem forces_unique {p : P} {x : D} {b c : Bool} (h : N.forces p x b) (k : N.f
   obtain ⟨q,hq,v,hv⟩ := N.dense p x
   exact (h q hq v hv).symm.trans (k q hq v hv)
 
-/-- A name whose traces on the sets of size at most κ are decided densely
-is decided densely if the square has the κ⁺-chain condition. -/
+/-- Suppose the square has the κ⁺-chain condition. If the traces of a name on sets of size at most κ
+are densely decided, the name is densely decided. -/
 theorem approximation {κ : Cardinal.{u}} (cc : ChainCondition κ (P × P))
     (trace : ∀ p (a : Set D), #a ≤ κ → ∃ q ≤ p, ∀ x ∈ a, ∃ b, N.forces q x b) (p : P) :
     ∃ q ≤ p, ∀ x, ∃ b, N.forces q x b := by

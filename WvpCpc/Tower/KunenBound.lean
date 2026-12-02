@@ -55,7 +55,7 @@ theorem small_of_hull_surjective {δ : Ordinal.{u}} (he : J w (ordinalSet δ) = 
   rw [hfix] at moved
   exact ZFSet.mem_irrefl _ moved
 
-/-- The power set, the second power set and the third power set are correct below β. -/
+/-- If J(X) = X and rank(𝒫²(X)) < β, then J(𝒫³(X)) = 𝒫³(X). -/
 theorem fixed_triple_power {X : ZFSet.{u}} (h : J w X = X) (hb : X.powerset.powerset.rank < β) :
     J w X.powerset.powerset.powerset = X.powerset.powerset.powerset := by
   have h₂ : X.powerset.rank < X.powerset.powerset.rank := by rw [ZFSet.rank_powerset X.powerset]; exact lt_succ _

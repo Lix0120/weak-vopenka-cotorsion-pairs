@@ -123,7 +123,7 @@ theorem class_uniformization {F : Set M} (hf : F ∈ classes) : ∃ G ∈ classe
   · exact fun _ _ _ _ _ ha hb => (h.firstLevel_unique hier ha hb).2
 
 include h in
-/-- Class recursion for a total relation whose set of possible next values may be a proper class. -/
+/-- Ordinal recursion for a total class relation. The possible next values may form a proper class. -/
 theorem ordinal_dependent_choice {F : Set M} (hf : F ∈ classes) (next : ∀ s, ∃ y, Rel r F s y) :
     ∃ G ∈ classes, (∀ p ∈ G, ∃ a y, OrdinalIn r a ∧ OrderedPair r a y p) ∧
       ∀ a, OrdinalIn r a → (∃! y, Rel r G a y) ∧

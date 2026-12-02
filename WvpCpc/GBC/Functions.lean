@@ -59,7 +59,7 @@ theorem encode_surjective (c : ZFSet.{u}) (hc : ZFSet.IsFunc X Y c) : ∃ f : A 
     obtain ⟨b,rfl⟩ := (Q.mem_iff _).1 hy
     exact graph_mem.2 ⟨a,rfl,congrArg Q.val ((h a).choose_spec.2 b hz).symm⟩
 
-/-- The set-theoretic function space contains precisely the functions between the two carriers. -/
+/-- The elements of the function set are the functions between the two carriers in the model. -/
 def funEquiv : (A → B) ≃ (ZFSet.funs X Y).toSet :=
   Equiv.ofBijective (fun f => ⟨P.encode Q f,ZFSet.mem_funs.2 (P.encode_isFunc Q f)⟩)
     ⟨fun _ _ e => P.encode_injective Q (congrArg Subtype.val e),fun ⟨c,hc⟩ => by

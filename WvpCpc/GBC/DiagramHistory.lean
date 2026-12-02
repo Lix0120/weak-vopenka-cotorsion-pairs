@@ -82,7 +82,7 @@ private theorem classMap_arrowField : h.ClassMap (arrowField h) := by
 
 private def fieldTable (s : M) (k : Fin 4) := h.table (objectField h k) (classMap_objectField h k) s (h.domain s)
 
-/-- The diagram on the domain of a set history. A value of the history is the pair of its object and its earlier maps. -/
+/-- The diagram on the domain of a set history. Each entry is the pair of the object and its earlier maps. -/
 def ofHistory (s : M) : Diagram M :=
   ⟨h.domain s,fieldTable h s 0,fieldTable h s 1,fieldTable h s 2,fieldTable h s 3,h.membershipPairs (h.domain s),
     h.table (arrowField h) (classMap_arrowField h) s (h.membershipPairs (h.domain s))⟩
@@ -106,7 +106,7 @@ theorem ofHistory_transition {s i j : M} (hi : r i (h.domain s)) (hj : r j (h.do
   have he := h.pair_mem_membershipPairs.2 ⟨hi,hj,e⟩
   simp [transition,ofHistory,h.table_val _ _ _ _ he,arrowField]
 
-/-- The internal right-module diagram and its transition maps are recovered from a single set history. -/
+/-- The diagram of right modules and its transition maps given by one set history. -/
 theorem ofHistory_wellFormed {R : RingFields M} {s : M}
     (H : ∀ i, r i (h.domain s) → RightModule h R (object h s i))
     (P : ∀ i, r i (h.domain s) → ∀ j, r j (h.domain s) → r i j → Linear h (R 0) (object h s j) (object h s i) (leg h s i j)) :

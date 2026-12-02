@@ -8,7 +8,7 @@ universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes}
 variable {R : RingFields M}
 
-/-- The cardinal bound on a precover in the proofs of Theorems 2.1 and 3.1. -/
+/-- The cardinal bound for a precover in Theorems 2.1 and 3.1. -/
 theorem no_precover_of_cardinal (ring : RingAxioms h R) {N : Fields M} (hN : RightModule h R N)
     (U E K : M → Fields M) (cK : h.ClassMap (fun i => code h (K i)))
     (modU : ∀ i, OrdinalIn r i → RightModule h R (U i))

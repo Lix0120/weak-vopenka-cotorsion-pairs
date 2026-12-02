@@ -48,7 +48,7 @@ theorem checkNames_exists : Nonempty P.CheckNames := by
 
 def checkNames : P.CheckNames := P.checkNames_exists.some
 
-/-- The forcing relation for membership of two material names. -/
+/-- The forcing relation for membership between two names in the model. -/
 def ForcesMem (a b p : M) := ∀ q, r q P.carrier → P.Le q p →
   ∃ t, r t P.carrier ∧ P.Le t q ∧ ∃ y s, r (h.opair y s) b ∧ r s P.carrier ∧ P.Le t s ∧ P.atomicEquality.eq a y t
 

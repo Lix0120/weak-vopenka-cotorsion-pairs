@@ -73,7 +73,7 @@ theorem mem_of_basis {I S : M} (sub : Closed (h:=h) S (N.fields) (fields N I))
       exact sub.add_mem _ sy _ su) hw
   exact generate v.1 v.2 (fun i hi nz => ⟨cover i hi nz,basis_mem ⟨i,hi⟩ (fun e => nz (congrArg Subtype.val e))⟩)
 
-/-- Two homomorphisms agreeing on the support of a coefficient vector agree on that vector. -/
+/-- If two homomorphisms agree on the generators in the support of a vector, the homomorphisms agree on the vector. -/
 theorem linear_eq_of_support {I : M} {X : Fields M} {f g : M} (A : RightModule h (N.fields) X)
     (F : Linear h ((N.fields) 0) (fields N I) X f) (G : Linear h ((N.fields) 0) (fields N I) X g)
     (v : Vector N I) (agree : ∀ i : Point (r:=r) I, coeff N v i ≠ 0 → h.value f (basisVector N i).1 = h.value g (basisVector N i).1) :

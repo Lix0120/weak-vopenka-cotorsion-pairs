@@ -19,7 +19,7 @@ theorem augmentation_onto (F : L.Presheaf) (C : L.Category) (ne : ∀ X, r X C.o
   obtain ⟨z,mz⟩ := ne X mX
   exact ⟨z,mz,(h.mem_upair.1 mv).elim Eq.symm Eq.symm⟩
 
-/-- The sequence 0 → Kα → Eα → k → 0 of Theorem 3.1. -/
+/-- The short exact sequence 0 → Kα → Eα → k̲ → 0 in Theorem 3.1. -/
 theorem kernel_sequence (T : L.GenericReverseSystem) (κ : M) {a : M} (oa : OrdinalIn r a) :
     let C := T.category L κ
     let F := stage T a

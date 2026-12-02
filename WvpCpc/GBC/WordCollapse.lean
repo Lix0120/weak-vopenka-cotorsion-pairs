@@ -36,7 +36,7 @@ theorem subset_of_prefix {X n m p q : M} (fp : IsFunction r n X p) (fq : IsFunct
   have e := (pref i mi).trans (h.value_eq_of_entry fp mi ⟨u,mu,repr⟩)
   exact (h.ordered_iff.1 repr).symm ▸ e ▸ h.graphEntry_iff.1 (h.entry_value fq (nm i mi))
 
-/-- Below every condition, the range of a condition contains the requested element. -/
+/-- Below every condition there is a condition whose range contains the given element. -/
 theorem collapse_dense {X p x : M} (mp : r p (N.words X)) (mx : r x X) :
     ∃ q, r q (N.words X) ∧ (N.collapse X).Le q p ∧ r x (h.range q) := by
   obtain ⟨n,hn,fp⟩ := N.mem_words.1 mp

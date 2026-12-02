@@ -33,7 +33,7 @@ theorem quadraticValue_class {a b c x : M → M} (ca : h.ClassMap a) (cb : h.Cla
 theorem quadraticValue_eq (a b c x : Pad N) :
     quadraticValue N a.1 b.1 c.1 x.1=(a*x*x+b*x+c).1 := rfl
 
-/-- A coded family of fewer than continuum many nonzero quadratics has a common nonroot. -/
+/-- For a coded family of fewer than continuum many nonzero quadratics, some 2-adic integer is a root of none of the quadratics. -/
 theorem exists_avoiding_quadratics {D : M} {a b c : M → M}
     (ca : h.ClassMap a) (cb : h.ClassMap b) (cc : h.ClassMap c)
     (pa : ∀ d, r d D → r (a d) (completion N)) (pb : ∀ d, r d D → r (b d) (completion N))
@@ -70,8 +70,8 @@ theorem exists_avoiding_quadratics {D : M} {a b c : M → M}
   obtain ⟨g,gi⟩ := continuum_le N
   exact small _ (gi.then_inj fi)
 
-/-- One 2-adic integer avoids all nonzero quadratic polynomials with coefficients in
-an internally countable subset of the completion. -/
+/-- For an internally countable subset of the completion, some 2-adic
+integer is a root of no nonzero quadratic over the subset. -/
 theorem exists_avoiding_countable {S f : M} (sub : SubsetOf r S (completion N)) (j : Injection h S N.set f) :
     ∃ x : Pad N, ∀ a b c : Pad N, r a.1 S → r b.1 S → r c.1 S →
       a*x*x+b*x+c=0 → a=0 ∧ b=0 ∧ c=0 := by

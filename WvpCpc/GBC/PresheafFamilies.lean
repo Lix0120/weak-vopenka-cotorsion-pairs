@@ -32,7 +32,7 @@ theorem familyBasis_eq (co : h.ClassMap O) (S p : M) (F : Presheaf h) (o : ∀ C
     obtain ⟨z,hz,e⟩ := (h.mem_imageWith h.classMap_id).1 hx
     exact ⟨C,hC,z,o C ▸ hz,by simpa only [id_eq,h.second_pair] using e⟩
 
-/-- Class-uniform linearization for presheaves with a common restriction operation. -/
+/-- Linearization of a class of presheaves with a common restriction operation. -/
 theorem family (N : NaturalNumbers h) (I S : M) (O : M → M) (co : h.ClassMap O) (ref : Presheaf h) :
     ∃ Y : M → Fields M, (∀ k, h.ClassMap (fun p => Y p k)) ∧
       ∀ p (F : Presheaf h), (∀ C, O (h.opair p C) = F.obj C) → F.pull = ref.pull →

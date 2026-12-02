@@ -59,7 +59,7 @@ def graphEdges (D : GraphData n M) := h.unionPair (h.unionPair (markerEdges h n)
   (h.unionPair (h.classImage (base_class (n := n) h) D.vertices) (h.finiteUnion fun i => h.classImage (label_class h i) (D.colors i)))
 def graphCode (D : GraphData n M) := h.opair (graphVertices h D) (graphEdges h D)
 
-/-- The encoded plain graph is an ordinal class map whenever the input sets are ordinal class maps. -/
+/-- If the input sets are ordinal class maps, the graph code is an ordinal class map. -/
 theorem classMap_graphCode {D : M → GraphData n M}
     (v : h.ClassMap (fun a => (D a).vertices)) (e : h.ClassMap (fun a => (D a).edges))
     (s : ∀ i, h.ClassMap (fun a => (D a).colors i)) : h.ClassMap (fun a => graphCode h (D a)) :=

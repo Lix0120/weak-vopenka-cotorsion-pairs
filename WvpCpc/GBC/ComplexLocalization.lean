@@ -32,7 +32,7 @@ variable {D : Type v} [Category.{w} D] [Abelian D]
   [PreservesFiniteLimits L] [PreservesFiniteColimits L]
 
 omit [Abelian D] in
-/-- The image of the right class under the object map of an admitted functor. -/
+/-- The image of the right class under the functor's class map on objects. -/
 theorem image_admitted_of_codes {B : D → Prop} (ob : D → M) (b : {z | ∃ Y, B Y ∧ ob Y=z}∈classes)
     {g : M → M} (cg : h.ClassMap g) (agree : ∀ Y, B Y → g (ob Y)=code h (Γ.obj Y).fields) :
     {z | ∃ Y, B Y ∧ code h (Γ.obj Y).fields=z}∈classes := by
@@ -44,8 +44,8 @@ theorem image_admitted_of_codes {B : D → Prop} (ob : D → M) (b : {z | ∃ Y,
   · rintro ⟨_,⟨Y,by',rfl⟩,rfl⟩
     exact ⟨Y,by',(agree Y by').symm⟩
 
-/-- Material Lemma 4.2. CPC in the model implies completeness in an exact localization
-when the image of the right class under the right adjoint is an admitted class. -/
+/-- Lemma 4.2. Assume CPC in the model. In the exact localization, suppose the codes of Γ(B) for B in the right class
+form a class of the model and Γ preserves epimorphisms with kernel in the right class. Then the pair is complete. -/
 theorem lemma_4_2 (A : RingAxioms h R) (cpc : SatisfiesCPC r classes)
     (adj : L ⊣ Γ) [∀ Y, IsIso (adj.counit.app Y)] {U V : D → Prop} (pair : IsCotorsionPair U V)
     (classΓ : {z | ∃ Y, V Y ∧ code h (Γ.obj Y).fields=z}∈classes)
@@ -72,7 +72,7 @@ theorem lemma_4_2 (A : RingAxioms h R) (cpc : SatisfiesCPC r classes)
   rw [← cq]
   exact Complex.complete_cogenerated_of_cpc A cpc ct
 
-/-- Lemma 4.2 for a right adjoint given by an admitted object map on the right class. -/
+/-- Lemma 4.2 when the object map of the right adjoint on the right class is a class map of the model. -/
 theorem lemma_4_2_of_classMap (A : RingAxioms h R) (cpc : SatisfiesCPC r classes)
     (adj : L ⊣ Γ) [∀ Y, IsIso (adj.counit.app Y)] {U V : D → Prop} (pair : IsCotorsionPair U V)
     (ob : D → M) (v : {z | ∃ Y, V Y ∧ ob Y=z}∈classes)

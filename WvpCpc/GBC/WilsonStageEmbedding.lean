@@ -14,7 +14,7 @@ theorem RankData.transitive_container (R : RankData h) {n : ℕ} (v : Fin n → 
   exact ⟨R.level (R.rank F),R.level_transitive (R.ordinal F),fun i => (R.mem_level (R.ordinal F)).2
     (R.rank_mem ((h.mem_finiteUnion _ _).2 ⟨i,h.mem_upair.2 (Or.inl rfl)⟩))⟩
 
-/-- The local embedding and its critical point from WVP. The transitive source can contain any prescribed set. -/
+/-- Under WVP, there is a local elementary embedding with a critical point and with any given set in the transitive source. -/
 theorem stage_embedding_of_modelWVP (hw : ModelWVP r classes) (R : RankData h) {C : Set M} (hc : C ∈ classes)
     {f : M → M} (cf : h.ClassMap f) (fo : ∀ i, OrdinalIn r i → OrdinalIn r (f i)) :
     ∃ a b, OrdinalIn r a ∧ OrdinalIn r b ∧ (∀ i, r i a → r (f i) a) ∧ (∀ i, r i b → r (f i) b) ∧

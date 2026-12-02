@@ -41,7 +41,7 @@ open Wilson RelationalLanguage
 universe u
 variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} {h : Model r classes}
 
-/-- Theorem 3.1. CPC implies generic weak Vopěnka for every set-sized relational language. -/
+/-- Theorem 3.1. CPC implies gWVP for every set-sized finitary relational language. -/
 theorem theorem_3_1 (N : NaturalNumbers h) (cpc : SatisfiesCPC r classes) : GenericWVP N := by
   intro L
   refine ⟨fun T => ?_⟩

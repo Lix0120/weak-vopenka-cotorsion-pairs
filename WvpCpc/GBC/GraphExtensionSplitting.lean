@@ -55,7 +55,7 @@ theorem orthogonal_of_coloring {α β : M} (oα : OrdinalIn r α) (oβ : Ordinal
     ((isModule_iff_rightModule h _ _ E).1 e) ((shortExact_iff h _).1 seq)).exists
 
 include oi inf initial sub reps larger inc in
-/-- The cotorsion pair in §2 for which the cyclic module k has no precover. -/
+/-- The cotorsion pair in §2 for which k̲ has no precover. -/
 theorem no_precover_of_colorings
     (bd : ∀ β, OrdinalIn r β → BoundedSubadditive N (smallSubsets h (T.obj β) I)) :
     ∃ C : Fin 2 → Set M, (∀ i, C i ∈ classes) ∧ IsPair h C (twoElementAlgebra N I S).fields ∧

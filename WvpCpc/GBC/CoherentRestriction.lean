@@ -79,7 +79,7 @@ theorem terminal_augmentation (sub : SubsetOf r S (objects h I)) :
   rw [ie]
   exact Charts.augmentationMap_basis (terminal h) N sub mc mx
 
-/-- Restriction along the map from the empty graph reads the coefficient at C in k. -/
+/-- Restriction along the arrow from the empty graph to C gives the coefficient at C in k̲. -/
 theorem terminal_restriction (sub : SubsetOf r S (objects h I)) {O C a : M} (mo : r O S) (mc : r C S)
     (ma : r a (graphInjections h O C)) (v : Vector k ((terminal h).basis S)) :
     coeff k ((linearization N (terminal h) I S).B.op (injectiveGenerator N _ (injectiveArrow_tag sub mo mc ma)) v)

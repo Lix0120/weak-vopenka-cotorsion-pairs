@@ -79,7 +79,7 @@ theorem mul_assoc {I a b c : M} (ha : r a (monoid h I)) (hb : r b (monoid h I)) 
   rcases (mem_monoid h).1 hc with rfl|rfl|⟨f,hf,rfl⟩ <;> try simp only [mul_zero,zero_mul,one_mul,mul_one]
   exact onArrows_assoc h hk hg hf
 
-/-- The internal multiplication table, including zero products of noncomposable arrows. -/
+/-- Multiplication in the model. The product of two noncomposable arrows is zero. -/
 theorem multiplication (I : M) : ∃ m, IsFunction r (monoid h I) (h.functions (monoid h I) (monoid h I)) m ∧
     ∀ a, r a (monoid h I) → ∀ b, r b (monoid h I) → h.bin m a b=mul h a b := by
   obtain ⟨m,f,v⟩ := (mul_class h).curry (X:=monoid h I) (Y:=monoid h I) (Z:=monoid h I) (fun a ha b hb => by simpa only [h.first_pair,h.second_pair] using mul_mem h ha hb)

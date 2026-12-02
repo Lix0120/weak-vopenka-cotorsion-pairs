@@ -25,7 +25,7 @@ def EqAt (b : B) (S T : D → B) : Prop := SubsetAt b S T ∧ SubsetAt b T S
 def CountableAt (b : B) (S : D → B) : Prop :=
   ∃ f : ℕ → Element B D, ∀ x, b ⊓ S x ≤ ⨆ n, (f n).val x
 
-/-- Finiteness is locally witnessed by finite subsets of the ground set. -/
+/-- Locally the named subset is contained in a finite ground set. -/
 def FiniteAt (b : B) (S : D → B) : Prop :=
   ∀ d ≤ b, d ≠ ⊥ → ∃ e ≤ d, e ≠ ⊥ ∧ ∃ T : Finset D, ∀ x ∉ T, Disjoint e (S x)
 

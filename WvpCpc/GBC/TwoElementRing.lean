@@ -80,7 +80,7 @@ private theorem mul_bit (a b : Bool) :
     h.bin ((fields h) 4) (bit h a) (bit h b) = bit h (a && b) :=
   operation_value h Bool.and a b
 
-/-- The field of two elements, as a ring in the given GBC model. -/
+/-- The field 𝔽₂ as a ring in the model. -/
 theorem axioms : RingAxioms h (fields h) := by
   have mem (b : Bool) := (mem_carrier h).2 ⟨b,rfl⟩
   have zero_eq : (fields h) 1 = bit h false := rfl

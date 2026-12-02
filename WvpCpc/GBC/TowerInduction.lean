@@ -114,7 +114,7 @@ private theorem step_good {a : M} (ha : OrdinalIn r a) (hX : RightModule h R X�
     have e := hπ.2 j hj' i hi' (h.pair_mem_membershipPairs.2 ⟨hj',hi',ji⟩) x hx
     rwa [ofHistory_transition h hj' hi' ji,leg,ef] at e
 
-/-- Internal transfinite induction proves that every stage is a module and that the tower maps commute. -/
+/-- By transfinite induction in the model, each stage is a module and the tower maps commute. -/
 theorem goodStages (hX : RightModule h R X₀) : ∀ a, OrdinalIn r a → GoodStage h R G a := by
   classical
   intro a ha

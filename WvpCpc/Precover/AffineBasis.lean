@@ -110,7 +110,7 @@ theorem finite_masks {a i : D} (h : a ≤ i) (x : P.Vec i) : {b | P.mask h b x �
     simp [P.mask_apply,e,Finsupp.not_mem_support_iff.mp hx]
   · simp [P.mask_apply,e]
 
-/-- After choosing an origin in each torsor, the translations satisfy the cocycle identity. -/
+/-- With an origin in each torsor, the translations satisfy the cocycle identity. -/
 structure Translations where
   shift : ∀ {i j : D}, i ≤ j → P.Vec i
   shift_self : ∀ i, shift (le_refl i) = 0
