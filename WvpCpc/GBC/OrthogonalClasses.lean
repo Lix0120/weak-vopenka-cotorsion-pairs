@@ -1,0 +1,125 @@
+import WvpCpc.GBC.Precover
+import WvpCpc.GBC.ExtensionCodes
+import WvpCpc.GBC.ClassSeparation
+
+namespace Cotorsion.GBC.InternalModule
+open InverseSystem.Material
+universe u
+variable {M : Type u} {r : M → M → Prop} {classes : Set (Set M)} (h : Model r classes) (R : RingFields M)
+noncomputable section
+
+theorem orthogonal_iff_of_classes (C D : Fin 2 → Set M) (A B : Fields M) :
+    Orthogonal h C R A B ↔ Orthogonal h D R A B := by
+  have forward (U V : Fin 2 → Set M) (e : Orthogonal h U R A B) : Orthogonal h V R A B := by
+    intro E hE j p seq
+    apply (hasSection_iff h V).2
+    exact (hasSection_iff h U).1 (e E ((isModule_iff_rightModule h U R E).2 ((isModule_iff_rightModule h V R E).1 hE))
+      j p ((shortExact_iff h U).2 ((shortExact_iff h V).1 seq)))
+  exact ⟨forward C D,forward D C⟩
+
+private def extClass : Set M :=
+  {z | Orthogonal h (fun _ => ∅) R (readFields h (h.first z)) (readFields h (h.second z))}
+
+open private Cotorsion.GBC.InternalModule.interpret_orthogonal Cotorsion.GBC.InternalModule.four
+  Cotorsion.GBC.InternalModule.five Cotorsion.GBC.InternalModule.four_eta Cotorsion.GBC.InternalModule.five_eta
+  from WvpCpc.GBC.InternalSuccessor
+
+set_option maxHeartbeats 1800000 in
+private theorem extClass_mem : extClass h R ∈ classes := by
+  let X z := readFields h (h.first z)
+  let Y z := readFields h (h.second z)
+  let w : Fin 13 → M → M := ![fun _ => R 0,fun _ => R 1,fun _ => R 2,fun _ => R 3,fun _ => R 4,
+    fun z => X z 0,fun z => X z 1,fun z => X z 2,fun z => X z 3,fun z => Y z 0,fun z => Y z 1,fun z => Y z 2,fun z => Y z 3]
+  have cx (i : Fin 4) : h.ClassMap (fun z => X z i) := h.classMap_first.comp h (readFields_class h i)
+  have cy (i : Fin 4) : h.ClassMap (fun z => Y z i) := h.classMap_second.comp h (readFields_class h i)
+  have cw : ∀ i, h.ClassMap (w i) := by
+    intro i
+    fin_cases i
+    · exact h.classMap_const (R 0)
+    · exact h.classMap_const (R 1)
+    · exact h.classMap_const (R 2)
+    · exact h.classMap_const (R 3)
+    · exact h.classMap_const (R 4)
+    · exact cx 0
+    · exact cx 1
+    · exact cx 2
+    · exact cx 3
+    · exact cy 0
+    · exact cy 1
+    · exact cy 2
+    · exact cy 3
+  have empty : (∅ : Set M) ∈ classes := by
+    simpa [Elementary.classOf] using h.comprehension (Elementary.falsum : Elementary 0 1) Fin.elim0 (fun i => i.elim0) Fin.elim0
+  have cl := h.formula_class (AlgebraFormula.orthogonal (k := 2)) (K := fun _ => ∅) (fun _ => empty) w cw
+  convert cl using 1
+  ext z
+  simp only [extClass,Set.mem_setOf_eq,Cotorsion.GBC.InternalModule.interpret_orthogonal]
+  change Orthogonal h _ R (X z) (Y z) ↔ Orthogonal h _ ![R 0,R 1,R 2,R 3,R 4]
+    ![X z 0,X z 1,X z 2,X z 3] ![Y z 0,Y z 1,Y z 2,Y z 3]
+  rw [Cotorsion.GBC.InternalModule.four_eta,Cotorsion.GBC.InternalModule.four_eta,Cotorsion.GBC.InternalModule.five_eta]
+
+private def moduleCodes := {z | z = code h (readFields h z) ∧ RightModule h R (readFields h z)}
+
+open private Cotorsion.GBC.InternalModule.module_class from WvpCpc.GBC.ExtensionCodes
+
+private theorem moduleCodes_mem : moduleCodes h R ∈ classes := by
+  let c := readFields_class h
+  have cc := ((c 0).pair h (c 1)).pair h ((c 2).pair h (c 3))
+  exact h.class_conj (h.classMap_id.equalizer h cc) (Cotorsion.GBC.InternalModule.module_class R c)
+
+private def perp (left : Bool) (D : Set M) : Set M :=
+  {z | ∀ y, y ∈ moduleCodes h R → y ∈ D → (if left then h.opair z y else h.opair y z) ∈ extClass h R}
+
+set_option maxHeartbeats 1800000 in
+private theorem perp_class (left : Bool) {D : Set M} (hd : D ∈ classes) : perp h R left D ∈ classes := by
+  let K := ![moduleCodes h R,D,extClass h R]
+  let v := Expr.var (A := ℕ)
+  let φ : SetFormula 3 := .all 1 ((SetFormula.pred 0 (v 1)).imp ((SetFormula.pred 1 (v 1)).imp
+    (.pred 2 (if left then .pair (v 0) (v 1) else .pair (v 1) (v 0)))))
+  have cl := h.formula_class φ (K := K) (fun i => by
+    fin_cases i
+    · exact moduleCodes_mem h R
+    · exact hd
+    · exact extClass_mem h R)
+    ![id] (fun i => by fin_cases i; exact h.classMap_id)
+  convert cl using 1
+  ext z
+  cases left <;> simp [perp,φ,K,v,SetFormula.interpret,SetTerm.interpret,Function.update]
+
+private theorem perp_iff (C : Fin 2 → Set M) (left : Bool) (D : Set M) (X : Fields M) :
+    code h X ∈ perp h R left D ↔ ∀ Y, IsModule h C R Y → code h Y ∈ D →
+      (if left then Orthogonal h C R X Y else Orthogonal h C R Y X) := by
+  have eq (U V : Fields M) : h.opair (code h U) (code h V) ∈ extClass h R ↔ Orthogonal h C R U V := by
+    simpa only [extClass,Set.mem_setOf_eq,h.first_pair,h.second_pair,readFields_code] using orthogonal_iff_of_classes h R (fun _ => ∅) C U V
+  constructor
+  · intro e Y hY hy
+    have modY := (isModule_iff_rightModule h C R _).1 hY
+    have p := e (code h Y) (by simp [moduleCodes,modY]) hy
+    cases left <;> exact (eq _ _).1 p
+  · intro e y ⟨ey,hy⟩ dy
+    have p := e _ ((isModule_iff_rightModule h C R _).2 hy) (ey ▸ dy)
+    rw [ey]
+    cases left <;> exact (eq _ _).2 p
+
+/-- The cotorsion pair cogenerated by an admitted class of modules in every model of GBC. -/
+theorem cogenerated_pair {D : Set M} (hd : D ∈ classes) :
+    ∃ C : Fin 2 → Set M, (∀ i, C i ∈ classes) ∧ IsPair h C R ∧
+      (∀ X, IsModule h C R X → (code h X ∈ C 0 ↔ ∀ Y, IsModule h C R Y → code h Y ∈ D → Orthogonal h C R X Y)) ∧
+      ∀ Y, IsModule h C R Y → code h Y ∈ D → code h Y ∈ C 1 := by
+  let A := perp h R true D
+  let B := perp h R false A
+  let C : Fin 2 → Set M := ![A,B]
+  have ca := perp_class h R true hd
+  have cb := perp_class h R false ca
+  have left (X : Fields M) := perp_iff h R C true D X
+  have right (Y : Fields M) := perp_iff h R C false A Y
+  have sub (Y : Fields M) (hY : IsModule h C R Y) (dy : code h Y ∈ D) : code h Y ∈ B := by
+    apply (right Y).2
+    intro X _ ax
+    exact (left X).1 ax Y hY dy
+  refine ⟨C,fun i => by fin_cases i <;> first | exact ca | exact cb,⟨?_,fun Y _ => right Y⟩,fun X _ => left X,sub⟩
+  intro X hX
+  exact ⟨fun ax Y hY by' => (right Y).1 by' X hX ax,fun e => (left X).2 (fun Y hY dy => e Y hY (sub Y hY dy))⟩
+
+end
+end Cotorsion.GBC.InternalModule
